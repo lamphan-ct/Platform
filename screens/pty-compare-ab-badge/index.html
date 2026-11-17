@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So sánh tin — AB badge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ds-tokens:start */
+/* DS tokens: Nhà Tốt (PTY), Figma export 2026-10-14. Inserted by scripts/ds_tokens.py inline; do not edit. */
+:root {
+  --logo-primary: #fa6819;
+  --logo-secondary: #ffba00;
+  --logo-on-black: #ffffff;
+  --border-divider: #f4f4f4;
+  --border-thin: #e8e8e8;
+  --border-overlay: #ffffff80;
+  --border-regular: #dddddd;
+  --border-bold: #8c8c8c;
+  --border-active: #fa6819;
+  --border-blank: #ffffff;
+  --border-brand: #fa6819;
+  --border-info: #306bd9;
+  --border-success: #12a154;
+  --border-error: #f0325e;
+  --border-warning: #fb7328;
+  --border-disabled: #c0c0c0;
+  --border-black: #222222;
+  --background-brand-light: #fff1e3;
+  --background-chotot-light: #fff8d6;
+  --background-primary: #ffffff;
+  --background-app: #f7f7f7;
+  --background-secondary: #f4f4f4;
+  --background-tertiary: #e8e8e8;
+  --background-disable: #c0c0c0;
+  --background-error-light: #feebef;
+  --background-info-light: #f2f6fc;
+  --background-success-light: #ecf9f1;
+  --background-warning-light: #fff4ec;
+  --background-brand: #fa6819;
+  --background-appwrapper: #ffd400;
+  --background-chotot: #ffd400;
+  --background-info: #306bd9;
+  --background-error: #f0325e;
+  --background-success: #12a154;
+  --background-warning: #fb7328;
+  --background-inverted: #222222;
+  --background-overlay: #22222280;
+  --background-overlay-inverted: #ffffff1a;
+  --text-brand: #fa6819;
+  --text-on-background: #ffffff;
+  --text-primary: #222222;
+  --text-secondary: #595959;
+  --text-tertiary: #8c8c8c;
+  --text-link: #306bd9;
+  --text-error: #f0325e;
+  --text-success: #12a154;
+  --text-info: #306bd9;
+  --text-warning: #fb7328;
+  --text-chotot: #ffd400;
+  --text-disabled: #c0c0c0;
+  --text-blank: #ffffff;
+  --text-overlay: #ffffffbf;
+  --text-overlay-secondary: #ffffff80;
+  --icon-brand: #fa6819;
+  --icon-chotot: #ffba00;
+  --icon-chotot-bold: #cc8f00;
+  --icon-on-background: #ffffff;
+  --icon-primary: #222222;
+  --icon-secondary: #595959;
+  --icon-tertiary: #8c8c8c;
+  --icon-blank: #ffffff;
+  --icon-info: #306bd9;
+  --icon-success: #12a154;
+  --icon-error: #f0325e;
+  --icon-warning: #fb7328;
+  --icon-disabled: #c0c0c0;
+  --interaction-chotot-hover: #ffe884;
+  --interaction-chotot-pressed: #ffc800;
+  --interaction-brand-hover: #fb7328;
+  --interaction-brand-pressed: #d14200;
+  --interaction-error-hover: #f35b7e;
+  --interaction-error-pressed: #cb294e;
+  --interaction-info-hover: #548af0;
+  --interaction-info-pressed: #1952ba;
+  --interaction-success-hover: #26c06e;
+  --interaction-success-pressed: #108446;
+  --interaction-warning-hover: #ffa97b;
+  --interaction-warning-pressed: #e16725;
+  --interaction-neutral-hover: #595959;
+  --interaction-neutral-pressed: #404040;
+  --interaction-primary-hover: #f4f4f4;
+  --interaction-brand-light-hover: #ffe5cf;
+  --interaction-brand-light-pressed: #ffcfab;
+  --interaction-error-light-hover: #fcd6df;
+  --interaction-error-light-pressed: #fbc2cf;
+  --interaction-info-light-hover: #e4ecfb;
+  --interaction-info-light-pressed: #cadbf7;
+  --interaction-success-light-hover: #d9f2e4;
+  --interaction-success-light-pressed: #abe7c5;
+  --interaction-warning-light-hover: #ffe4d5;
+  --interaction-warning-light-pressed: #ffceb4;
+  --interaction-neutral-light-hover: #e8e8e8;
+  --interaction-neutral-light-pressed: #dddddd;
+  --button-primary: #fa6819;
+  --button-info: #306bd9;
+  --button-success: #12a154;
+  --button-error: #f0325e;
+  --button-chotot: #ffd400;
+  --button-blank: #ffffff;
+  --button-disabled: #c0c0c0;
+  --button-appwrapper: #fa6819;
+  --button-neutral: #222222;
+  --button-secondary: #fff1e3;
+  --button-tonal-success: #ecf9f1;
+  --button-tonal-error: #feebef;
+  --button-tonal-info: #f2f6fc;
+  --button-tonal-neutral: #f4f4f4;
+  --skeleton-background: #f4f4f4;
+  --skeleton-item: #e8e8e8;
+  --gap-min-2: 2px;
+  --gap-2x-small-4: 4px;
+  --gap-2x-small-6: 6px;
+  --gap-x-small-8: 8px;
+  --gap-small-12: 12px;
+  --gap-medium-16: 16px;
+  --gap-large-20: 20px;
+  --padding-min-2: 2px;
+  --padding-2x-small-4: 4px;
+  --padding-2x-small-6: 6px;
+  --padding-x-small-8: 8px;
+  --padding-small-12: 12px;
+  --padding-medium-16: 16px;
+  --padding-large-20: 20px;
+  --radius-ad-small: 4px;
+  --radius-ad: 6px;
+  --radius-card-small: 8px;
+  --radius-card: 12px;
+  --radius-decoration: 16px;
+  --radius-modal: 20px;
+  --radius-pill: 999px;
+  --stroke-divider: 1px;
+  --stroke-action: 2px;
+  --stroke-emphasize: 3px;
+}
+.t-display-page { font: 700 32px/40px 'Reddit Sans', sans-serif; }
+.t-display-section { font: 700 24px/32px 'Reddit Sans', sans-serif; }
+.t-display-caption { font: 700 20px/28px 'Reddit Sans', sans-serif; }
+.t-header-page { font: 600 20px/28px 'Reddit Sans', sans-serif; }
+.t-display-annotation { font: 700 18px/26px 'Reddit Sans', sans-serif; }
+.t-display-price { font: 600 18px/26px 'Reddit Sans', sans-serif; }
+.t-label-page { font: 700 16px/24px 'Reddit Sans', sans-serif; }
+.t-header-section { font: 600 16px/24px 'Reddit Sans', sans-serif; }
+.t-tagline-section { font: 500 16px/20px 'Reddit Sans', sans-serif; }
+.t-body-page { font: 400 16px/24px 'Reddit Sans', sans-serif; }
+.t-label-section { font: 700 14px/20px 'Reddit Sans', sans-serif; }
+.t-header-caption { font: 600 14px/20px 'Reddit Sans', sans-serif; }
+.t-tagline-caption { font: 500 14px/20px 'Reddit Sans', sans-serif; }
+.t-body-section { font: 400 14px/20px 'Reddit Sans', sans-serif; }
+.t-label-caption { font: 700 12px/18px 'Reddit Sans', sans-serif; }
+.t-header-annotation { font: 600 12px/18px 'Reddit Sans', sans-serif; }
+.t-tagline-annotation { font: 500 12px/18px 'Reddit Sans', sans-serif; }
+.t-body-caption { font: 400 12px/18px 'Reddit Sans', sans-serif; }
+.t-label-annotation { font: 700 10px/16px 'Reddit Sans', sans-serif; }
+.t-tagline-footext { font: 500 10px/16px 'Reddit Sans', sans-serif; }
+.t-body-annotation { font: 400 10px/16px 'Reddit Sans', sans-serif; }
+/* ds-tokens:end */
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Reddit Sans', sans-serif; background:var(--background-tertiary); color:var(--text-primary);
+       min-height:100vh; padding:40px 24px; }
+
+/* ---- Trang trình bày ---- */
+.board { display:flex; flex-direction:column; align-items:center; gap:32px; }
+.board-head { max-width:1716px; width:100%; display:flex; flex-direction:column; gap:var(--gap-x-small-8); }
+.legend { display:flex; flex-wrap:wrap; gap:var(--gap-medium-16); }
+.legend-item { display:flex; align-items:center; gap:var(--gap-2x-small-6); color:var(--text-secondary); }
+.row-group { display:flex; flex-direction:column; gap:var(--gap-medium-16); align-items:center; }
+.row-title { color:var(--text-primary); }
+.phones { display:flex; gap:48px; flex-wrap:wrap; justify-content:center; }
+.phone-wrap { display:flex; flex-direction:column; align-items:center; gap:var(--gap-small-12); }
+.phone-caption { display:flex; flex-direction:column; align-items:center; gap:var(--gap-min-2); text-align:center; max-width:393px; }
+.phone-caption .sub { color:var(--text-secondary); }
+
+/* ---- iPhone 14 Pro frame ---- */
+.iphone { position:relative; width:393px; height:806px; flex-shrink:0; background:#1c1c1e; border-radius:56px; padding:9px;
+          box-shadow:0 0 0 2px #3a3a3c, 0 24px 60px rgba(0,0,0,.35); }
+.iphone-screen { position:relative; width:375px; height:788px; border-radius:47px; overflow:hidden; background:var(--background-primary); }
+.dynamic-island { position:absolute; top:11px; left:50%; transform:translateX(-50%); width:120px; height:34px; background:#000; border-radius:20px; z-index:9999; }
+.app-scroll { position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; scrollbar-width:none; }
+.app-scroll::-webkit-scrollbar { display:none; }
+.ios-statusbar { position:sticky; top:0; z-index:20; height:50px; flex-shrink:0; display:flex; align-items:flex-end; justify-content:space-between;
+                 padding:0 26px 7px 32px; background:var(--background-primary); color:var(--text-primary); font-size:14px; font-weight:600; }
+.ios-statusbar .icons { display:flex; gap:5px; align-items:center; }
+.home-indicator { position:sticky; bottom:0; z-index:20; flex-shrink:0; width:134px; height:5px; margin:6px auto 8px; border-radius:3px; background:rgba(0,0,0,.85); }
+
+.ds-icon { width:24px; height:24px; color:var(--icon-primary); flex-shrink:0; }
+.ds-icon.sm { width:16px; height:16px; }
+.ds-icon.xs { width:12px; height:12px; }
+
+/* ---- Header (C · app hiện có) ---- */
+.hdr { position:sticky; top:50px; z-index:15; height:48px; flex-shrink:0; display:flex; align-items:center; gap:var(--gap-x-small-8);
+       padding:0 var(--padding-medium-16) 0 var(--padding-x-small-8); background:var(--background-primary); }
+.icon-btn { width:40px; height:40px; display:flex; align-items:center; justify-content:center; border:0; background:transparent;
+            border-radius:var(--radius-pill); cursor:pointer; }
+.icon-btn:hover { background:var(--interaction-primary-hover); }
+.icon-btn:focus-visible { outline:var(--stroke-action) solid var(--border-active); }
+.hdr-title { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ---- Vùng so sánh: cuộn ngang chung cho thẻ tin + bảng ---- */
+.cmp { overflow-x:auto; overflow-y:visible; scrollbar-width:none; flex:1; }
+.cmp::-webkit-scrollbar { display:none; }
+.cmp-inner { width:max-content; min-width:100%; }
+.cols { display:grid; }
+.n2 .cols { grid-template-columns:repeat(2, 187.5px); /* ds-raw: 375/2 cột, layout 2 tin chia đôi màn */ }
+.n3 .cols { grid-template-columns:repeat(3, 150px); /* ds-raw: độ rộng cột 150 theo Figma 8368:4843 */ }
+
+/* Thẻ tin */
+.card { position:relative; display:flex; flex-direction:column; gap:var(--gap-2x-small-6); padding:var(--padding-small-12); }
+.thumb { position:relative; width:100%; aspect-ratio:125/78; border-radius:var(--radius-card-small); overflow:hidden; background:var(--background-tertiary); }
+.thumb svg.ph { position:absolute; inset:0; width:100%; height:100%; }
+.clear { position:absolute; top:var(--padding-2x-small-6); right:var(--padding-2x-small-6); width:24px; height:24px; border:0; background:transparent; padding:0;
+         cursor:pointer; display:flex; }
+.clear .ds-icon { width:24px; height:24px; color:var(--icon-primary); }
+.card-title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:40px; }
+
+/* Button S-24 Secondary pill (A · DS) */
+.btn { height:24px; width:100%; display:flex; align-items:center; justify-content:center; gap:var(--gap-2x-small-4);
+       padding:var(--padding-2x-small-4) var(--padding-small-12); border:0; border-radius:var(--radius-pill); cursor:pointer;
+       background:var(--button-tonal-neutral); color:var(--text-primary); font-family:inherit; transition:background .2s ease; }
+.btn .ds-icon { width:16px; height:16px; color:currentColor; }
+.btn:hover { background:var(--interaction-neutral-light-hover); }
+.btn:active { background:var(--interaction-neutral-light-pressed); }
+.btn:focus-visible { outline:var(--stroke-action) solid var(--border-active); outline-offset:var(--padding-min-2); }
+/* Variant A: nút Chat của tin có badge Đáng mua → vàng #FFD400, chữ đen */
+.btn.is-highlight { background:var(--button-chotot); color:var(--text-primary); }
+.btn.is-highlight:hover { background:var(--interaction-chotot-hover); }
+.btn.is-highlight:active { background:var(--interaction-chotot-pressed); }
+
+/* ---- Badge AB (B · DS chưa có — designer chốt) ---- */
+.ab-badge { position:absolute; left:var(--padding-2x-small-6); display:inline-flex; align-items:center; gap:var(--gap-min-2);
+            padding:var(--padding-min-2) var(--padding-2x-small-6); border-radius:var(--radius-ad-small); white-space:nowrap;
+            box-shadow:0 1px 2px rgba(0,0,0,.16); }
+.ab-badge .ds-icon { width:12px; height:12px; color:currentColor; }
+.n2 .ab-badge { top:var(--padding-2x-small-6); }      /* Layout 2 tin: góc trên-trái */
+.n3 .ab-badge { bottom:var(--padding-2x-small-6); }   /* Layout 3 tin: góc dưới-trái, tránh nút × */
+.ab-badge.worth { background:var(--background-chotot); color:var(--text-primary); }
+.ab-badge.full { background:var(--background-success); color:var(--text-blank); }
+
+/* ---- Bảng so sánh (C · app hiện có) ---- */
+.sec { height:34px; background:var(--background-secondary); display:flex; align-items:center; }
+.sec span { position:sticky; left:0; padding:0 var(--padding-x-small-8); }
+.row { border-bottom:var(--stroke-divider) solid var(--border-divider); }
+.cell { min-height:36px; padding:var(--padding-x-small-8) var(--padding-small-12); display:flex; align-items:center; gap:var(--gap-2x-small-4); flex-wrap:wrap; }
+.cell.price { color:var(--text-error); }
+.cell.cheapest { color:var(--text-success); }
+.tag-cheap { display:inline-flex; align-items:center; padding:0 var(--padding-2x-small-4); border-radius:var(--radius-ad-small);
+             background:var(--background-success-light); color:var(--text-success); }
+.cell.empty { color:var(--text-tertiary); }
+.spacer { height:24px; flex-shrink:0; }
+
+/* Ghi chú rule */
+.notes { max-width:1716px; width:100%; background:var(--background-primary); border-radius:var(--radius-card); padding:var(--padding-large-20);
+         display:flex; flex-direction:column; gap:var(--gap-x-small-8); }
+.notes ul { padding-left:var(--padding-large-20); display:flex; flex-direction:column; gap:var(--gap-2x-small-4); color:var(--text-secondary); }
+.flag { color:var(--text-error); }
+</style>
+</head>
+<body>
+<svg id="ds-icon-sprite" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ds-Like-fill" viewBox="0 0 24 24"><path d="M12.12 2C12.915 2 13.678 2.316 14.241 2.878C14.803 3.441 15.12 4.204 15.12 5V9H18.883L19.075 9.005C19.52 9.034 19.953 9.162 20.344 9.379C20.791 9.628 21.166 9.987 21.435 10.422C21.704 10.857 21.857 11.353 21.88 11.864C21.901 12.311 21.82 12.756 21.647 13.167L21.567 13.34L18.067 20.34C17.818 20.839 17.435 21.258 16.96 21.551C16.545 21.808 16.075 21.959 15.59 21.993L15.382 22H11.366C11.121 22 10.876 21.97 10.636 21.91L8.12 21.28V7.695L9.679 5.356L9.68 5.355L9.782 5.191C10.003 4.8 10.12 4.357 10.12 3.905C10.12 2.852 10.973 2 12.025 2H12.12Z" fill="currentColor"/><path d="M6.12 21H5.12C4.324 21 3.561 20.683 2.999 20.121C2.436 19.558 2.12 18.795 2.12 18V12C2.12 11.204 2.436 10.441 2.999 9.878C3.561 9.316 4.324 9 5.12 9H6.12V21Z" fill="currentColor"/></symbol>
+<symbol id="ds-CircleCheck-fill" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 22C17.522 22 22 17.522 22 12C22 6.477 17.522 2 12 2C6.477 2 2 6.477 2 12C2 17.522 6.477 22 12 22ZM16.831 9.823C17.297 9.47 17.372 8.826 17 8.385C16.627 7.944 15.947 7.872 15.482 8.225C14.41 9.038 13.438 10.297 12.674 11.461C12.311 12.014 11.982 12.565 11.699 13.07C11.612 12.979 11.524 12.891 11.438 12.805C10.923 12.295 10.365 11.809 9.951 11.524C9.469 11.192 8.794 11.293 8.443 11.75C8.092 12.207 8.199 12.846 8.681 13.179C8.946 13.361 9.404 13.75 9.876 14.218C10.35 14.689 10.763 15.164 10.978 15.504C11.184 15.83 11.564 16.021 11.964 16C12.364 15.979 12.719 15.749 12.886 15.404C13.211 14.732 13.791 13.634 14.508 12.541C15.239 11.429 16.054 10.412 16.831 9.823Z" fill="currentColor"/></symbol>
+<symbol id="ds-Close-fill" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.486 2 2 6.486 2 12C2 17.513 6.486 22 12 22C17.513 22 22 17.513 22 12C22 6.486 17.513 2 12 2ZM15.707 8.292C15.316 7.902 14.683 7.902 14.292 8.292L11.999 10.585L9.706 8.292L9.63 8.224C9.238 7.904 8.659 7.926 8.292 8.292C7.926 8.659 7.904 9.238 8.224 9.63L8.292 9.706L10.585 11.999L8.292 14.292C7.902 14.683 7.902 15.316 8.292 15.707C8.683 16.097 9.316 16.097 9.706 15.707L11.999 13.414L14.292 15.707L14.369 15.775C14.761 16.095 15.34 16.073 15.707 15.707C16.073 15.34 16.095 14.761 15.775 14.369L15.707 14.292L13.414 11.999L15.707 9.706C16.097 9.316 16.097 8.683 15.707 8.292Z" fill="currentColor"/></symbol>
+<symbol id="ds-Chat-outline" viewBox="0 0 24 24"><path d="M20.599 11.999C20.599 7.25 16.748 3.399 11.999 3.399C7.249 3.4 3.399 7.25 3.399 11.999C3.399 16.749 7.249 20.599 11.999 20.6C13.529 20.6 14.964 20.2 16.208 19.501L16.293 19.458C16.495 19.368 16.723 19.348 16.94 19.402L20.4 20.267L19.793 16.019C19.767 15.833 19.793 15.644 19.869 15.473C20.338 14.412 20.599 13.237 20.599 11.999ZM12.599 12.199L12.701 12.204C13.205 12.255 13.599 12.681 13.599 13.199C13.599 13.717 13.205 14.143 12.701 14.194L12.599 14.199H8.399C7.847 14.199 7.399 13.752 7.399 13.199C7.399 12.647 7.847 12.199 8.399 12.199H12.599ZM15.599 7.399L15.701 7.404C16.205 7.455 16.599 7.881 16.599 8.399C16.599 8.917 16.205 9.344 15.701 9.395L15.599 9.399H8.399C7.847 9.399 7.399 8.952 7.399 8.399C7.399 7.847 7.847 7.399 8.399 7.399H15.599ZM22.599 11.999C22.599 13.415 22.317 14.768 21.811 16.005L22.59 21.457C22.637 21.787 22.517 22.118 22.27 22.341C22.023 22.564 21.681 22.649 21.358 22.568L16.829 21.436C15.379 22.179 13.737 22.6 11.999 22.6C6.144 22.599 1.399 17.853 1.399 11.999C1.399 6.145 6.145 1.4 11.999 1.399C17.853 1.399 22.599 6.145 22.599 11.999Z" fill="currentColor"/></symbol>
+<symbol id="ds-Arrowleft-outline" viewBox="0 0 24 24"><path d="M10.516 7.24C10.901 6.91 11.481 6.918 11.856 7.275C12.256 7.656 12.271 8.289 11.89 8.689L9.333 11.375H17L17.102 11.38C17.606 11.431 18 11.857 18 12.375C18 12.892 17.606 13.318 17.102 13.37L17 13.375H9.333L11.89 16.06L11.958 16.137C12.268 16.538 12.231 17.117 11.856 17.474C11.481 17.831 10.901 17.839 10.516 17.509L10.442 17.439L6.275 13.064C5.908 12.678 5.908 12.071 6.275 11.685L10.442 7.31L10.516 7.24Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="board">
+  <div class="board-head">
+    <h1 class="t-header-page">Nhà Tốt · So sánh tin — AB test badge</h1>
+    <p class="t-body-section" style="color:var(--text-secondary)">Màn gốc: Figma Platform Handoff 2026 · node 8077-38161. Badge được tính tự động từ dữ liệu bảng bên dưới (xem ghi chú cuối trang).</p>
+    <div class="legend">
+      <span class="legend-item t-body-caption"><span class="ab-badge worth t-label-annotation" style="position:static"><svg class="ds-icon"><use href="#ds-Like-fill"/></svg>Đáng mua</span> Variant A — giá/m² rẻ nhất</span>
+      <span class="legend-item t-body-caption"><span class="ab-badge full t-label-annotation" style="position:static"><svg class="ds-icon"><use href="#ds-CircleCheck-fill"/></svg>Đầy đủ thông tin</span> Variant B — nhiều field được điền nhất</span>
+    </div>
+  </div>
+
+  <div class="row-group">
+    <h2 class="t-header-section row-title">Variant A — Đáng mua</h2>
+    <div class="phones" id="rowA"></div>
+  </div>
+  <div class="row-group">
+    <h2 class="t-header-section row-title">Variant B — Đầy đủ thông tin</h2>
+    <div class="phones" id="rowB"></div>
+  </div>
+
+  <div class="notes">
+    <h2 class="t-header-section">Rule đang áp trong prototype</h2>
+    <ul class="t-body-section">
+      <li>Mỗi user chỉ thấy một variant. Không tin nào hiện cả 2 badge.</li>
+      <li><b>A · Đáng mua:</b> tin có giá/m² thấp nhất trong các tin đang so sánh, trùng với tin mang tag "Rẻ nhất". <span class="flag">Rule này là giả định, chưa được xác nhận.</span> Nút Chat của tin có badge dùng nền vàng <code>--button-chotot</code> (#FFD400), chữ đen; các tin khác giữ nút xám.</li>
+      <li><b>B · Đầy đủ thông tin:</b> đếm số field có dữ liệu (không tính "---"). Tin có số field cao nhất hiện badge; nhiều tin cùng cao nhất thì tất cả cùng hiện. Nút Chat giữ xám.</li>
+      <li><b>Vị trí:</b> 2 tin → góc trên-trái ảnh, cách mép 6px. 3 tin → góc dưới-trái ảnh, cách mép 6px, để không đè nút ×. Hai variant dùng cùng vị trí.</li>
+      <li>Bấm × để bỏ một tin khỏi màn 3 tin. Badge và tag "Rẻ nhất" tính lại theo các tin còn lại.</li>
+      <li><b>Cần designer chốt (DS chưa có):</b> component Badge nổi trên ảnh (màu, icon, chữ 10/16 Bold, padding 2/6, bo 4). Mock gốc dùng icon tài liệu cho "Đầy đủ thông tin"; DS chưa có icon đó nên tạm dùng <code>CircleCheck-fill</code>. Ảnh tin là placeholder.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const LISTINGS = [
+  { id:1, title:'Giảm Giá Bán Gấp Hùng Vương Plaza - 130m2', price:'9,4 tỷ', ppm:83, area:'78m²', district:'Quận 1',
+    legal:'Sổ hồng', type:'Chung cư', bed:'4 PN', wc:null, furniture:'Full nội thất', floor:'Tầng 12', dir:'Đông Nam', hue:0 },
+  { id:2, title:'Bán chung cư Moscow Tower–Tân Thới Nhất, 2PN, Full NT giá 8tr5/th', price:'8,5 tỷ', ppm:72, area:'78m²', district:'Quận 1',
+    legal:'Sổ hồng', type:'Nhà ở', bed:'4 PN', wc:'3 WC', furniture:'Full nội thất', floor:'Tầng 18', dir:'Đông Nam', hue:1 },
+  { id:3, title:'Bán chung cư Moscow Tower–Tân Thới Nhất, 2PN, Full NT giá 8tr5/th', price:'8,9 tỷ', ppm:81, area:'70m²', district:'Quận 3',
+    legal:'Sổ hồng', type:'Chung cư', bed:'2 PN', wc:null, furniture:null, floor:'Tầng 22', dir:null, hue:2 },
+];
+const SECTIONS = [
+  { title:'Giá & Diện tích', rows:['price','ppm','area','district'] },
+  { title:'Pháp lý, loại hình', rows:['legal','type'] },
+  { title:'Số phòng ngủ, vệ sinh', rows:['bed','wc'] },
+  { title:'Nội thất', rows:['furniture','floor','dir'] },
+];
+const FIELDS = ['price','ppm','area','district','legal','type','bed','wc','furniture','floor','dir'];
+
+function badgeIds(list, variant) {
+  if (variant === 'A') {
+    const min = Math.min(...list.map(l => l.ppm));
+    return list.filter(l => l.ppm === min).map(l => l.id).slice(0, 1);
+  }
+  const count = l => FIELDS.filter(f => l[f] != null && l[f] !== '').length;
+  const max = Math.max(...list.map(count));
+  return list.filter(l => count(l) === max).map(l => l.id);
+}
+const cheapestId = list => list.reduce((a, b) => (b.ppm < a.ppm ? b : a)).id;
+
+const PH = ['var(--background-tertiary)','var(--border-regular)','var(--background-secondary)'];
+function placeholder(h) {
+  return `<svg class="ph" viewBox="0 0 125 78" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="125" height="78" fill="${PH[h]}"/>
+    <rect x="${10 + h*8}" y="14" width="40" height="40" fill="var(--background-primary)" opacity=".6"/>
+    <rect x="62" y="22" width="${50 - h*6}" height="34" fill="var(--icon-secondary)" opacity=".18"/>
+    <rect y="58" width="125" height="20" fill="var(--icon-secondary)" opacity=".22"/></svg>`;
+}
+function badge(variant) {
+  return variant === 'A'
+    ? `<span class="ab-badge worth t-label-annotation"><svg class="ds-icon"><use href="#ds-Like-fill"/></svg>Đáng mua</span>`
+    : `<span class="ab-badge full t-label-annotation"><svg class="ds-icon"><use href="#ds-CircleCheck-fill"/></svg>Đầy đủ thông tin</span>`;
+}
+function cellHtml(l, key, cheapest) {
+  const v = l[key];
+  if (v == null) return `<div class="cell empty t-body-section">---</div>`;
+  if (key === 'price') return `<div class="cell price t-header-caption">${v}</div>`;
+  if (key === 'ppm') {
+    const isCheap = l.id === cheapest;
+    return `<div class="cell ${isCheap ? 'cheapest t-header-caption' : 't-body-section'}">${v} tr/m²${isCheap ? '<span class="tag-cheap t-label-annotation">Rẻ nhất</span>' : ''}</div>`;
+  }
+  return `<div class="cell t-body-section">${v}</div>`;
+}
+
+function renderScreen(el) {
+  const variant = el.dataset.variant;
+  const ids = el.dataset.ids.split(',').map(Number);
+  const list = ids.map(id => LISTINGS.find(l => l.id === id));
+  const n = list.length;
+  const winners = badgeIds(list, variant);
+  const cheapest = cheapestId(list);
+  const canRemove = n === 3;
+
+  const cards = list.map(l => {
+    const has = winners.includes(l.id);
+    const hl = has && variant === 'A';
+    return `<div class="card">
+      <div class="thumb">${placeholder(l.hue)}${has ? badge(variant) : ''}</div>
+      ${canRemove ? `<button class="clear" aria-label="Bỏ tin khỏi so sánh" data-remove="${l.id}"><svg class="ds-icon"><use href="#ds-Close-fill"/></svg></button>` : ''}
+      <p class="card-title t-body-section">${l.title}</p>
+      <button class="btn t-label-section${hl ? ' is-highlight' : ''}"><svg class="ds-icon"><use href="#ds-Chat-outline"/></svg>Chat</button>
+    </div>`;
+  }).join('');
+
+  const table = SECTIONS.map(s =>
+    `<div class="sec"><span class="t-header-annotation">${s.title}</span></div>` +
+    s.rows.map(r => `<div class="cols row">${list.map(l => cellHtml(l, r, cheapest)).join('')}</div>`).join('')
+  ).join('');
+
+  el.querySelector('.content').className = `content n${n}`;
+  el.querySelector('.content').innerHTML = `<div class="cmp"><div class="cmp-inner"><div class="cols">${cards}</div>${table}</div></div>`;
+  el.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => {
+    el.dataset.ids = ids.filter(id => id !== Number(b.dataset.remove)).join(',');
+    renderScreen(el);
+  }));
+}
+
+const STATUS = `<div class="ios-statusbar"><span>9:41</span><span class="icons">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" width="3" height="12" rx="1" fill="currentColor"/></svg>
+<svg width="17" height="12" viewBox="0 0 17 12" fill="none"><path d="M8.5 2.7c2.4 0 4.6.9 6.3 2.5l1.6-1.7C14.3 1.5 11.5.3 8.5.3S2.7 1.5.6 3.5l1.6 1.7C3.9 3.6 6.1 2.7 8.5 2.7Zm0 4.1c1.3 0 2.5.5 3.4 1.4l1.7-1.7c-1.4-1.3-3.2-2.1-5.1-2.1s-3.7.8-5.1 2.1l1.7 1.7c.9-.9 2.1-1.4 3.4-1.4Zm2 3.4L8.5 12l-2-1.8c.5-.6 1.2-.9 2-.9s1.5.3 2 .9Z" fill="currentColor"/></svg>
+<svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><path d="M23.5 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" fill-opacity=".4"/></svg>
+</span></div>`;
+
+const SCREENS = [
+  { row:'rowA', variant:'A', ids:'1,3', cap:'A · Layout 2 tin', sub:'Badge góc trên-trái ảnh · nút Chat vàng' },
+  { row:'rowA', variant:'A', ids:'1,2,3', cap:'A · Layout 3 tin', sub:'Badge góc dưới-trái ảnh · bấm × để thử tính lại' },
+  { row:'rowB', variant:'B', ids:'1,3', cap:'B · Layout 2 tin', sub:'Badge góc trên-trái ảnh · nút Chat giữ xám' },
+  { row:'rowB', variant:'B', ids:'1,2,3', cap:'B · Layout 3 tin', sub:'Badge góc dưới-trái ảnh · bấm × để thử tính lại' },
+];
+SCREENS.forEach(s => {
+  const wrap = document.createElement('div');
+  wrap.className = 'phone-wrap';
+  wrap.dataset.variant = s.variant;
+  wrap.dataset.ids = s.ids;
+  wrap.innerHTML = `
+    <div class="phone-caption"><span class="t-header-caption">${s.cap}</span><span class="sub t-body-caption">${s.sub}</span></div>
+    <div class="iphone"><div class="iphone-screen"><div class="dynamic-island"></div>
+      <div class="app-scroll">
+        ${STATUS}
+        <div class="hdr">
+          <button class="icon-btn" aria-label="Quay lại"><svg class="ds-icon"><use href="#ds-Arrowleft-outline"/></svg></button>
+          <span class="hdr-title t-header-section">Mua Căn hộ, Chung cư phường Đức Nhuận</span>
+        </div>
+        <div class="content"></div>
+        <div class="spacer"></div>
+        <div class="home-indicator"></div>
+      </div>
+    </div></div>`;
+  document.getElementById(s.row).appendChild(wrap);
+  renderScreen(wrap);
+});
+</script>
+</body>
+</html>
