@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liên hệ Zalo từ bubble SĐT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     STYLE 1 — CSS CỦA CÁC MÀN (DS). ds_tokens.py inline chèn token vào ĐÂY.
+     Chỉ dùng var(--token) và class .t-*. Viết CSS màn bên dưới dòng SCREEN CSS.
+     ============================================================ -->
+<style>
+/* ds-tokens:start */
+/* DS tokens: Chợ Tốt (GDS), Figma export 2026-10-14. Inserted by scripts/ds_tokens.py inline; do not edit. */
+:root {
+  --logo-primary: #ffba00;
+  --logo-secondary: #ffba00;
+  --logo-on-black: #ffffff;
+  --border-divider: #f4f4f4;
+  --border-thin: #e8e8e8;
+  --border-overlay: #ffffff80;
+  --border-regular: #dddddd;
+  --border-bold: #8c8c8c;
+  --border-active: #ffd400;
+  --border-blank: #ffffff;
+  --border-brand: #ffd400;
+  --border-info: #306bd9;
+  --border-success: #12a154;
+  --border-error: #f0325e;
+  --border-warning: #fb7328;
+  --border-disabled: #c0c0c0;
+  --border-black: #222222;
+  --background-brand-light: #fff8d6;
+  --background-chotot-light: #fff8d6;
+  --background-primary: #ffffff;
+  --background-app: #f7f7f7;
+  --background-secondary: #f4f4f4;
+  --background-tertiary: #e8e8e8;
+  --background-disable: #c0c0c0;
+  --background-error-light: #feebef;
+  --background-info-light: #f2f6fc;
+  --background-success-light: #ecf9f1;
+  --background-warning-light: #fff4ec;
+  --background-brand: #ffd400;
+  --background-appwrapper: #ffd400;
+  --background-chotot: #ffd400;
+  --background-info: #306bd9;
+  --background-error: #f0325e;
+  --background-success: #12a154;
+  --background-warning: #fb7328;
+  --background-inverted: #222222;
+  --background-overlay: #22222280;
+  --background-overlay-inverted: #ffffff1a;
+  --text-brand: #cc8f00;
+  --text-on-background: #222222;
+  --text-primary: #222222;
+  --text-secondary: #595959;
+  --text-tertiary: #8c8c8c;
+  --text-link: #306bd9;
+  --text-error: #f0325e;
+  --text-success: #12a154;
+  --text-info: #306bd9;
+  --text-warning: #fb7328;
+  --text-chotot: #ffd400;
+  --text-disabled: #c0c0c0;
+  --text-blank: #ffffff;
+  --text-overlay: #ffffffbf;
+  --text-overlay-secondary: #ffffff80;
+  --icon-brand: #ffba00;
+  --icon-chotot: #ffba00;
+  --icon-chotot-bold: #cc8f00;
+  --icon-on-background: #222222;
+  --icon-primary: #222222;
+  --icon-secondary: #595959;
+  --icon-tertiary: #8c8c8c;
+  --icon-blank: #ffffff;
+  --icon-info: #306bd9;
+  --icon-success: #12a154;
+  --icon-error: #f0325e;
+  --icon-warning: #fb7328;
+  --icon-disabled: #c0c0c0;
+  --interaction-chotot-hover: #ffe884;
+  --interaction-chotot-pressed: #ffc800;
+  --interaction-brand-hover: #ffe884;
+  --interaction-brand-pressed: #ffba00;
+  --interaction-error-hover: #f35b7e;
+  --interaction-error-pressed: #cb294e;
+  --interaction-info-hover: #548af0;
+  --interaction-info-pressed: #1952ba;
+  --interaction-success-hover: #26c06e;
+  --interaction-success-pressed: #108446;
+  --interaction-warning-hover: #ffa97b;
+  --interaction-warning-pressed: #e16725;
+  --interaction-neutral-hover: #595959;
+  --interaction-neutral-pressed: #404040;
+  --interaction-primary-hover: #f4f4f4;
+  --interaction-brand-light-hover: #fff8d6;
+  --interaction-brand-light-pressed: #ffd400;
+  --interaction-error-light-hover: #fcd6df;
+  --interaction-error-light-pressed: #fbc2cf;
+  --interaction-info-light-hover: #e4ecfb;
+  --interaction-info-light-pressed: #cadbf7;
+  --interaction-success-light-hover: #d9f2e4;
+  --interaction-success-light-pressed: #abe7c5;
+  --interaction-warning-light-hover: #ffe4d5;
+  --interaction-warning-light-pressed: #ffceb4;
+  --interaction-neutral-light-hover: #e8e8e8;
+  --interaction-neutral-light-pressed: #dddddd;
+  --button-primary: #ffd400;
+  --button-info: #306bd9;
+  --button-success: #12a154;
+  --button-error: #f0325e;
+  --button-chotot: #ffd400;
+  --button-blank: #ffffff;
+  --button-disabled: #c0c0c0;
+  --button-appwrapper: #ffd400;
+  --button-neutral: #222222;
+  --button-secondary: #fff8d6;
+  --button-tonal-success: #ecf9f1;
+  --button-tonal-error: #feebef;
+  --button-tonal-info: #f2f6fc;
+  --button-tonal-neutral: #f4f4f4;
+  --skeleton-background: #f4f4f4;
+  --skeleton-item: #e8e8e8;
+  --gap-min-2: 2px;
+  --gap-2x-small-4: 4px;
+  --gap-2x-small-6: 6px;
+  --gap-x-small-8: 8px;
+  --gap-small-12: 12px;
+  --gap-medium-16: 16px;
+  --gap-large-20: 20px;
+  --padding-min-2: 2px;
+  --padding-2x-small-4: 4px;
+  --padding-2x-small-6: 6px;
+  --padding-x-small-8: 8px;
+  --padding-small-12: 12px;
+  --padding-medium-16: 16px;
+  --padding-large-20: 20px;
+  --radius-ad-small: 4px;
+  --radius-ad: 6px;
+  --radius-card-small: 8px;
+  --radius-card: 12px;
+  --radius-decoration: 16px;
+  --radius-modal: 20px;
+  --radius-pill: 999px;
+  --stroke-divider: 1px;
+  --stroke-action: 2px;
+  --stroke-emphasize: 3px;
+}
+.t-display-page { font: 700 32px/40px 'Reddit Sans', sans-serif; }
+.t-display-section { font: 700 24px/32px 'Reddit Sans', sans-serif; }
+.t-display-caption { font: 700 20px/28px 'Reddit Sans', sans-serif; }
+.t-header-page { font: 600 20px/28px 'Reddit Sans', sans-serif; }
+.t-display-annotation { font: 700 18px/26px 'Reddit Sans', sans-serif; }
+.t-display-price { font: 600 18px/26px 'Reddit Sans', sans-serif; }
+.t-label-page { font: 700 16px/24px 'Reddit Sans', sans-serif; }
+.t-header-section { font: 600 16px/24px 'Reddit Sans', sans-serif; }
+.t-tagline-section { font: 500 16px/20px 'Reddit Sans', sans-serif; }
+.t-body-page { font: 400 16px/24px 'Reddit Sans', sans-serif; }
+.t-label-section { font: 700 14px/20px 'Reddit Sans', sans-serif; }
+.t-header-caption { font: 600 14px/20px 'Reddit Sans', sans-serif; }
+.t-tagline-caption { font: 500 14px/20px 'Reddit Sans', sans-serif; }
+.t-body-section { font: 400 14px/20px 'Reddit Sans', sans-serif; }
+.t-label-caption { font: 700 12px/18px 'Reddit Sans', sans-serif; }
+.t-header-annotation { font: 600 12px/18px 'Reddit Sans', sans-serif; }
+.t-tagline-annotation { font: 500 12px/18px 'Reddit Sans', sans-serif; }
+.t-body-caption { font: 400 12px/18px 'Reddit Sans', sans-serif; }
+.t-label-annotation { font: 700 10px/16px 'Reddit Sans', sans-serif; }
+.t-tagline-footext { font: 500 10px/16px 'Reddit Sans', sans-serif; }
+.t-body-annotation { font: 400 10px/16px 'Reddit Sans', sans-serif; }
+/* ds-tokens:end */
+
+/* ===== SCREEN CSS ===== */
+.sc { display:flex; flex-direction:column; flex:1; background:var(--background-app); color:var(--text-primary); font-family:'Reddit Sans', sans-serif; position:relative; }
+.ds-icon { width:24px; height:24px; flex:none; color:var(--icon-primary); }
+.ds-icon--20 { width:20px; height:20px; }
+.ds-icon--16 { width:16px; height:16px; }
+.top { position:sticky; top:50px; z-index:5; background:var(--background-primary); border-radius:0 0 var(--radius-decoration) var(--radius-decoration); box-shadow:0px 4px 8px 0px rgba(89,89,89,0.15); /* ds-raw: Shadow below (DS shadow style) */ }
+.nav { height:56px; display:flex; align-items:center; gap:var(--gap-x-small-8); padding:0 var(--padding-x-small-8); border-bottom:1px solid var(--border-divider); }
+.ib { width:40px; height:40px; border:0; background:transparent; display:flex; align-items:center; justify-content:center; border-radius:var(--radius-pill); cursor:pointer; }
+.av { width:40px; height:40px; border-radius:var(--radius-pill); background:var(--background-brand-light); color:var(--text-brand); display:flex; align-items:center; justify-content:center; flex:none; }
+.who { flex:1; min-width:0; }
+.online { display:flex; align-items:center; gap:var(--gap-2x-small-4); color:var(--text-success); }
+.dot { width:8px; height:8px; border-radius:var(--radius-pill); background:var(--background-success); }
+.ad { display:flex; align-items:center; gap:var(--gap-small-12); padding:var(--padding-small-12) var(--padding-medium-16); }
+.ad-img { width:32px; height:32px; border-radius:var(--radius-ad-small); background:linear-gradient(150deg, var(--background-tertiary), var(--background-disable)); flex:none; }
+.ad-b { flex:1; min-width:0; }
+.ad-t { color:var(--text-secondary); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.pill-brand { height:32px; padding:0 var(--padding-small-12); border-radius:var(--radius-pill); border:0; background:var(--button-primary); color:var(--text-on-background); display:inline-flex; align-items:center; flex:none; }
+.thread { flex:1; display:flex; flex-direction:column; gap:var(--gap-x-small-8); padding:var(--padding-large-20) var(--padding-medium-16); }
+.msg { max-width:280px; padding:var(--padding-small-12); border-radius:var(--radius-card); }
+.msg.me { align-self:flex-end; background:var(--background-brand-light); }
+.msg.them { align-self:flex-start; width:280px; background:var(--background-primary); display:flex; flex-direction:column; gap:var(--gap-x-small-8); }
+.stamp { align-self:flex-end; color:var(--text-tertiary); display:flex; align-items:center; gap:var(--gap-2x-small-4); margin-bottom:var(--gap-small-12); }
+.phone { font-weight:700; text-decoration:underline; text-underline-offset:2px; cursor:pointer; color:var(--text-primary); background:none; border:0; padding:0; font:inherit; font-weight:700; }
+.phone:hover, .phone:focus-visible { color:var(--text-link); outline:none; }
+.actions { display:flex; gap:var(--gap-x-small-8); }
+.btn { flex:1; height:32px; padding:0 var(--padding-small-12); border-radius:var(--radius-pill); border:0; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap-2x-small-4); cursor:pointer; white-space:nowrap; }
+.btn-secondary { background:var(--button-tonal-neutral); color:var(--text-primary); }
+.btn-secondary:hover { background:var(--interaction-primary-hover); }
+.btn-secondary:active { background:var(--interaction-neutral-light-pressed); }
+.btn-black { background:var(--button-neutral); color:var(--text-blank); }
+.btn-black:hover { background:var(--interaction-neutral-hover); }
+.btn-black:active { background:var(--interaction-neutral-pressed); }
+.btn:focus-visible { outline:2px solid var(--border-info); outline-offset:2px; }
+.qr { display:flex; gap:var(--gap-x-small-8); padding:0 var(--padding-medium-16) var(--padding-small-12); overflow:hidden; }
+.chip { height:32px; padding:0 var(--padding-small-12); border-radius:var(--radius-pill); border:1px solid var(--border-regular); background:var(--background-primary); display:inline-flex; align-items:center; white-space:nowrap; flex:none; }
+.composer { background:var(--background-primary); border-radius:var(--radius-modal) var(--radius-modal) 0 0; padding:var(--padding-small-12) var(--padding-medium-16) var(--padding-large-20); display:flex; flex-direction:column; gap:var(--gap-small-12); position:sticky; bottom:0; }
+.ph { color:var(--text-tertiary); }
+.tools { display:flex; gap:var(--gap-x-small-8); }
+.chip-fill { height:32px; padding:0 var(--padding-small-12); border-radius:var(--radius-pill); background:var(--background-secondary); display:inline-flex; align-items:center; gap:var(--gap-2x-small-4); }
+.announcer { position:absolute; left:16px; right:16px; bottom:180px; padding:var(--padding-small-12) var(--padding-medium-16); border-radius:var(--radius-card-small); background:var(--background-inverted); color:var(--text-blank); display:flex; align-items:center; justify-content:center; gap:var(--gap-x-small-8); }
+.announcer .ds-icon { color:var(--icon-blank); }
+.handoff { flex:1; background:var(--background-primary); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--gap-small-12); padding:0 var(--padding-large-20); text-align:center; }
+.handoff .ds-icon { width:64px; height:64px; }
+.handoff p { color:var(--text-secondary); }
+.btn-ter { height:40px; padding:0 var(--padding-small-12); border-radius:var(--radius-pill); border:1px solid var(--border-regular); background:var(--button-blank); color:var(--text-primary); cursor:pointer; margin-top:var(--gap-x-small-8); }
+.btn-ter:hover { background:var(--interaction-primary-hover); }
+.backlink { position:absolute; top:50px; left:16px; display:flex; align-items:center; gap:var(--gap-min-2); color:var(--text-link); background:none; border:0; cursor:pointer; }
+.backlink .ds-icon { color:var(--icon-info); }
+.scrim { position:absolute; inset:0; background:var(--background-overlay); display:flex; align-items:center; justify-content:center; }
+.alert { width:270px; background:var(--background-primary); border-radius:var(--radius-card); overflow:hidden; text-align:center; }
+.alert-b { padding:var(--padding-large-20) var(--padding-medium-16); display:flex; flex-direction:column; gap:var(--gap-2x-small-4); }
+.alert-b p { color:var(--text-secondary); }
+.alert-a { display:flex; border-top:1px solid var(--border-thin); }
+.alert-a button { flex:1; height:48px; border:0; background:transparent; color:var(--text-link); cursor:pointer; }
+.alert-a button + button { border-left:1px solid var(--border-thin); }
+.alert-a button:hover { background:var(--interaction-primary-hover); }
+</style>
+
+<!-- ============================================================
+     STYLE 2 — CHROME CỦA BOARD. KHÔNG SỬA. Mọi rule có ds-raw để ds_lint bỏ qua.
+     ============================================================ -->
+<style id="fb-chrome">
+* { margin:0; padding:0; box-sizing:border-box; /* ds-raw: board chrome */ }
+html, body { height:100%; /* ds-raw: board chrome */ }
+body.fb { font-family:'Reddit Sans', system-ui, sans-serif; background:#141416; color:#222; overflow:hidden; /* ds-raw: board chrome */ }
+.fb-shell { display:flex; height:100vh; gap:12px; padding:12px; /* ds-raw: board chrome */ }
+.fb-pane { display:flex; flex-direction:column; min-width:0; /* ds-raw: board chrome */ }
+.fb-pane-proto { width:700px; flex-shrink:0; /* ds-raw: board chrome */ }
+.fb-pane-flow { flex:1; /* ds-raw: board chrome */ }
+.fb-flow-expanded .fb-pane-proto { display:none; /* ds-raw: board chrome */ }
+.fb-bar { height:52px; display:flex; align-items:center; gap:10px; padding:0 6px 0 14px; color:#c9c9cf; flex-shrink:0; /* ds-raw: board chrome */ }
+.fb-bar-title { font-size:20px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1; /* ds-raw: board chrome */ }
+.fb-bar-btn { height:34px; min-width:34px; padding:0 8px; border:0; border-radius:8px; background:transparent; color:#c9c9cf; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font:600 13px/1 'Reddit Sans', sans-serif; letter-spacing:.06em; /* ds-raw: board chrome */ }
+.fb-bar-btn:hover { background:#2a2a2e; color:#fff; /* ds-raw: board chrome */ }
+.fb-bar-btn.is-on { background:#e9e9ee; color:#141416; /* ds-raw: board chrome */ }
+.fb-bar-btn.fb-edit { border:1.5px solid #8a8a92; padding:0 10px; /* ds-raw: board chrome */ }
+.fb-bar-btn svg { width:20px; height:20px; /* ds-raw: board chrome */ }
+.fb-tabs { display:flex; gap:4px; margin-left:8px; /* ds-raw: board chrome */ }
+.fb-tab { height:30px; padding:0 12px; border-radius:999px; border:1px solid #3a3a3f; background:transparent; color:#c9c9cf; font:500 13px/1 'Reddit Sans', sans-serif; cursor:pointer; /* ds-raw: board chrome */ }
+.fb-tab.is-active { background:#e9e9ee; color:#141416; border-color:#e9e9ee; /* ds-raw: board chrome */ }
+.fb-body { flex:1; min-height:0; border-radius:4px; overflow:auto; /* ds-raw: board chrome */ }
+
+/* ---- Bên trái: canvas prototype ---- */
+.fb-proto { display:flex; background:#f3f3f5; height:100%; /* ds-raw: board chrome */ }
+.fb-info { width:290px; flex-shrink:0; padding:22px 18px; overflow:auto; font-size:13px; line-height:1.5; color:#3a3a3f; /* ds-raw: board chrome */ }
+.fb-eyebrow { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#8c8c8c; margin-bottom:8px; /* ds-raw: board chrome */ }
+.fb-h1 { font-size:17px; line-height:1.35; font-weight:600; color:#222; margin-bottom:10px; /* ds-raw: board chrome */ }
+.fb-summary { margin-bottom:16px; white-space:pre-wrap; /* ds-raw: board chrome */ }
+.fb-sims { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; /* ds-raw: board chrome */ }
+.fb-sim { height:34px; border-radius:999px; border:1px solid #d9d9de; background:#fff; color:#222; font:600 12px/1 'Reddit Sans', sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; /* ds-raw: board chrome */ }
+.fb-sim.is-primary { background:#222; color:#fff; border-color:#222; /* ds-raw: board chrome */ }
+.fb-sim:hover { filter:brightness(.95); /* ds-raw: board chrome */ }
+.fb-toggle { display:flex; gap:8px; align-items:center; font-size:12px; color:#595959; cursor:pointer; margin-bottom:16px; /* ds-raw: board chrome */ }
+.fb-card { background:#fff; border:1px solid #e6e6ea; border-radius:10px; padding:12px; margin-bottom:14px; /* ds-raw: board chrome */ }
+.fb-card-h { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#8c8c8c; margin-bottom:6px; /* ds-raw: board chrome */ }
+.fb-states { list-style:none; /* ds-raw: board chrome */ }
+.fb-state { display:flex; gap:8px; align-items:baseline; padding:4px 6px; border-radius:6px; cursor:pointer; color:#595959; font-size:12px; /* ds-raw: board chrome */ }
+.fb-state::before { content:''; width:6px; height:6px; border-radius:50%; background:#d0d0d5; flex-shrink:0; transform:translateY(-1px); /* ds-raw: board chrome */ }
+.fb-state:hover { background:#f3f3f5; /* ds-raw: board chrome */ }
+.fb-state.is-active { color:#222; font-weight:600; /* ds-raw: board chrome */ }
+.fb-state.is-active::before { background:#ffba00; /* ds-raw: board chrome */ }
+.fb-notes { font-size:12px; color:#595959; white-space:pre-wrap; /* ds-raw: board chrome */ }
+.fb-stage { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; padding:16px; overflow:hidden; /* ds-raw: board chrome */ }
+.fb-scaler { flex-shrink:0; /* ds-raw: board chrome */ }
+.fb-scaler > .iphone { transform-origin:top left; /* ds-raw: board chrome */ }
+
+/* ---- Bên phải: mô tả flow ---- */
+.fb-flow { background:#fff; min-height:100%; padding:28px 28px 60px; /* ds-raw: board chrome */ }
+.fb-flow-h { font-size:18px; font-weight:700; color:#222; margin-bottom:4px; /* ds-raw: board chrome */ }
+.fb-flow-sub { font-size:12px; color:#595959; margin-bottom:22px; white-space:pre-wrap; /* ds-raw: board chrome */ }
+.fb-group { background:#fff; border:1px solid #ececf0; border-radius:6px; padding:18px 18px 22px; margin-bottom:22px; box-shadow:0 1px 0 #f0f0f3; /* ds-raw: board chrome */ }
+.fb-group-h { font-size:15px; font-weight:600; color:#222; margin-bottom:2px; /* ds-raw: board chrome */ }
+.fb-group-sub { font-size:11px; color:#8c8c8c; margin-bottom:16px; white-space:pre-wrap; /* ds-raw: board chrome */ }
+.fb-row { display:flex; align-items:flex-start; overflow-x:auto; padding-bottom:6px; /* ds-raw: board chrome */ }
+.fb-scard { flex-shrink:0; width:calc(393px * var(--pv, .5) + 2px); cursor:pointer; /* ds-raw: board chrome */ }
+.fb-scard-label { font-size:11px; font-weight:600; color:#222; margin-bottom:8px; min-height:16px; /* ds-raw: board chrome */ }
+.fb-scard-label b { font-weight:700; /* ds-raw: board chrome */ }
+.fb-scard-phone { width:calc(393px * var(--pv, .5)); height:calc(806px * var(--pv, .5)); border-radius:calc(56px * var(--pv, .5)); outline:3px solid transparent; outline-offset:2px; transition:outline-color .2s; /* ds-raw: board chrome */ }
+.fb-scard-phone > .iphone { transform:scale(var(--pv, .5)); transform-origin:top left; pointer-events:none; /* ds-raw: board chrome */ }
+.fb-scard.is-active .fb-scard-phone { outline-color:#ffba00; /* ds-raw: board chrome */ }
+.fb-behavior { margin-top:12px; border:1px solid #ececf0; border-radius:4px; padding:8px 10px; font-size:11px; line-height:1.5; color:#595959; /* ds-raw: board chrome */ }
+.fb-hide-behavior .fb-behavior { display:none; /* ds-raw: board chrome */ }
+.fb-behavior-h { font-size:10px; font-weight:600; color:#222; margin-bottom:4px; /* ds-raw: board chrome */ }
+.fb-behavior-body { white-space:pre-wrap; /* ds-raw: board chrome */ }
+.fb-conn { flex-shrink:0; width:84px; align-self:stretch; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:calc(4px + 403px * var(--pv, .5)); /* ds-raw: board chrome */ }
+.fb-conn-label { font-size:10px; color:#595959; text-align:center; line-height:1.3; margin-bottom:4px; padding:0 4px; /* ds-raw: board chrome */ }
+.fb-conn-line { width:64px; height:1px; background:#b9b9c0; position:relative; /* ds-raw: board chrome */ }
+.fb-conn-line::after { content:''; position:absolute; right:-1px; top:-3px; border:3.5px solid transparent; border-left:6px solid #b9b9c0; border-right:0; /* ds-raw: board chrome */ }
+.fb-conn.is-end { width:24px; /* ds-raw: board chrome */ }
+
+/* ---- Edit mode ---- */
+.fb-editing [data-edit] { outline:1px dashed #a0a0a8; outline-offset:2px; border-radius:2px; cursor:text; /* ds-raw: board chrome */ }
+.fb-editing [data-edit]:focus { outline:2px solid #306bd9; background:#f4f8ff; /* ds-raw: board chrome */ }
+.fb-editbar { display:none; position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#222; color:#fff; border-radius:999px; padding:8px 8px 8px 16px; gap:8px; align-items:center; font-size:12px; z-index:50; box-shadow:0 8px 24px rgba(0,0,0,.3); /* ds-raw: board chrome */ }
+.fb-editing .fb-editbar { display:flex; /* ds-raw: board chrome */ }
+.fb-editbar button { height:28px; padding:0 12px; border-radius:999px; border:0; font:600 12px/1 'Reddit Sans', sans-serif; cursor:pointer; /* ds-raw: board chrome */ }
+.fb-pop { display:none; position:absolute; top:46px; z-index:40; background:#fff; color:#222; border-radius:10px; padding:12px; width:220px; box-shadow:0 8px 24px rgba(0,0,0,.25); font-size:12px; /* ds-raw: board chrome */ }
+.fb-pop.is-open { display:block; /* ds-raw: board chrome */ }
+.fb-pop label { display:flex; gap:8px; align-items:center; margin-top:8px; cursor:pointer; /* ds-raw: board chrome */ }
+.fb-pop-seg { display:flex; gap:4px; margin-top:6px; /* ds-raw: board chrome */ }
+.fb-pop-seg button { flex:1; height:28px; border-radius:6px; border:1px solid #d9d9de; background:#fff; cursor:pointer; font:500 12px/1 'Reddit Sans', sans-serif; /* ds-raw: board chrome */ }
+.fb-pop-seg button.is-on { background:#222; color:#fff; border-color:#222; /* ds-raw: board chrome */ }
+
+/* ---- Khung iPhone (theo screen-builder references/iphone-frame.md) ---- */
+.iphone { position:relative; width:393px; height:806px; flex-shrink:0; background:#1c1c1e; border-radius:56px; padding:9px; box-shadow:0 0 0 2px #3a3a3c, 0 24px 60px rgba(0,0,0,.25); }
+.iphone-screen { position:relative; width:375px; height:788px; border-radius:47px; overflow:hidden; background:var(--background-base, #fff); }
+.dynamic-island { position:absolute; top:11px; left:50%; transform:translateX(-50%); width:120px; height:34px; background:#000; border-radius:20px; z-index:9999; }
+.app-scroll { position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; scrollbar-width:none; }
+.app-scroll::-webkit-scrollbar { display:none; }
+.ios-statusbar { position:sticky; top:0; z-index:20; height:50px; flex-shrink:0; display:flex; align-items:flex-end; justify-content:space-between; padding:0 26px 7px 32px; background:var(--sb-bg, var(--background-base, #fff)); color:var(--sb-fg, var(--text-primary, #222)); font-size:14px; font-weight:600; }
+.ios-statusbar .icons { display:flex; gap:5px; align-items:center; }
+.home-indicator { position:sticky; bottom:0; z-index:20; flex-shrink:0; width:134px; height:5px; margin:auto auto 8px; border-radius:3px; background:var(--hi-bg, rgba(0,0,0,.85)); }
+.fb-overlay { position:absolute; inset:0; z-index:30; pointer-events:none; /* ds-raw: board chrome */ }
+.fb-overlay > * { pointer-events:auto; /* ds-raw: board chrome */ }
+.fb-toast { position:absolute; left:16px; right:16px; bottom:96px; z-index:60; background:#222; color:#fff; border-radius:8px; padding:12px 16px; font-size:14px; line-height:20px; font-weight:600; text-align:center; opacity:0; transform:translateY(8px); transition:opacity .25s, transform .25s; pointer-events:none; /* ds-raw: board chrome — toast của prototype runtime */ }
+.fb-toast.is-show { opacity:1; transform:none; /* ds-raw: board chrome */ }
+.fb-missing { margin:auto; padding:24px; text-align:center; color:#8c8c8c; font-size:14px; /* ds-raw: board chrome */ }
+
+@media (max-width: 1100px) {
+  body.fb { overflow:auto; /* ds-raw: board chrome */ }
+  .fb-shell { flex-direction:column; height:auto; /* ds-raw: board chrome */ }
+  .fb-pane-proto { width:auto; height:900px; /* ds-raw: board chrome */ }
+  .fb-info { width:240px; /* ds-raw: board chrome */ }
+}
+</style>
+</head>
+<body class="fb">
+<svg id="ds-icon-sprite" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ds-Arrowleft-outline" viewBox="0 0 24 24"><path d="M10.516 7.24C10.901 6.91 11.481 6.918 11.856 7.275C12.256 7.656 12.271 8.289 11.89 8.689L9.333 11.375H17L17.102 11.38C17.606 11.431 18 11.857 18 12.375C18 12.892 17.606 13.318 17.102 13.37L17 13.375H9.333L11.89 16.06L11.958 16.137C12.268 16.538 12.231 17.117 11.856 17.474C11.481 17.831 10.901 17.839 10.516 17.509L10.442 17.439L6.275 13.064C5.908 12.678 5.908 12.071 6.275 11.685L10.442 7.31L10.516 7.24Z" fill="currentColor"/></symbol>
+<symbol id="ds-tag-outline" viewBox="0 0 24 24"><path d="M11.714 2.678C12.252 2.196 12.966 1.952 13.691 2.007L19.128 2.425L19.37 2.456C20.561 2.657 21.479 3.646 21.573 4.871L21.991 10.308L21.998 10.453C22.014 11.175 21.735 11.876 21.221 12.39L12.39 21.221C11.417 22.194 9.879 22.255 8.835 21.404L8.633 21.221L2.778 15.366C1.74 14.328 1.74 12.646 2.778 11.609L11.609 2.778L11.714 2.678ZM13.537 4.001C13.37 3.989 13.205 4.04 13.075 4.144L13.023 4.192L4.192 13.023C3.935 13.279 3.935 13.694 4.192 13.951L10.048 19.807L10.151 19.891C10.405 20.059 10.752 20.031 10.976 19.807L19.807 10.976C19.926 10.857 19.994 10.699 19.999 10.533L19.997 10.461L19.579 5.024C19.558 4.742 19.358 4.51 19.093 4.44L18.975 4.419L13.537 4.001ZM16.086 6.923L16.189 6.929C16.693 6.983 17.084 7.412 17.081 7.929C17.078 8.447 16.683 8.871 16.178 8.919L16.076 8.923H16.07C15.517 8.92 15.073 8.471 15.075 7.918C15.078 7.366 15.528 6.921 16.08 6.923H16.086Z" fill="currentColor"/></symbol>
+<symbol id="ds-Listview-outline" viewBox="0 0 24 24"><path d="M2 18.487V18.474C2 17.922 2.447 17.474 3 17.474C3.552 17.474 3.999 17.922 4 18.474V18.487C4 19.039 3.552 19.487 3 19.487C2.447 19.487 2 19.039 2 18.487ZM21 17.474L21.102 17.479C21.606 17.531 22 17.957 22 18.474C22 18.992 21.606 19.418 21.102 19.47L21 19.474H8.12C7.567 19.474 7.12 19.027 7.12 18.474C7.12 17.922 7.567 17.474 8.12 17.474H21ZM2 12.008V11.995C2 11.443 2.447 10.995 3 10.995C3.552 10.995 4 11.443 4 11.995V12.008C3.999 12.56 3.552 13.008 3 13.008C2.447 13.008 2 12.56 2 12.008ZM21 10.995L21.102 11C21.606 11.051 22 11.477 22 11.995C21.999 12.512 21.606 12.938 21.102 12.989L21 12.995H8.12C7.567 12.995 7.12 12.547 7.12 11.995C7.12 11.443 7.567 10.995 8.12 10.995H21ZM2 5.527V5.514C2 4.962 2.447 4.514 3 4.514C3.552 4.514 4 4.962 4 5.514V5.527C4 6.079 3.552 6.527 3 6.527C2.447 6.527 2 6.079 2 5.527ZM21 4.514L21.102 4.519C21.606 4.571 22 4.997 22 5.514C22 6.032 21.606 6.458 21.102 6.51L21 6.514H8.12C7.567 6.514 7.12 6.067 7.12 5.514C7.12 4.962 7.567 4.514 8.12 4.514H21Z" fill="currentColor"/></symbol>
+<symbol id="ds-CircleCheck-fill" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 22C17.522 22 22 17.522 22 12C22 6.477 17.522 2 12 2C6.477 2 2 6.477 2 12C2 17.522 6.477 22 12 22ZM16.831 9.823C17.297 9.47 17.372 8.826 17 8.385C16.627 7.944 15.947 7.872 15.482 8.225C14.41 9.038 13.438 10.297 12.674 11.461C12.311 12.014 11.982 12.565 11.699 13.07C11.612 12.979 11.524 12.891 11.438 12.805C10.923 12.295 10.365 11.809 9.951 11.524C9.469 11.192 8.794 11.293 8.443 11.75C8.092 12.207 8.199 12.846 8.681 13.179C8.946 13.361 9.404 13.75 9.876 14.218C10.35 14.689 10.763 15.164 10.978 15.504C11.184 15.83 11.564 16.021 11.964 16C12.364 15.979 12.719 15.749 12.886 15.404C13.211 14.732 13.791 13.634 14.508 12.541C15.239 11.429 16.054 10.412 16.831 9.823Z" fill="currentColor"/></symbol>
+<symbol id="ds-Duplicate-outline" viewBox="0 0 24 24"><path d="M17.993 8.872C17.933 8.283 17.466 7.816 16.877 7.756L16.75 7.75H10C9.309 7.75 8.75 8.309 8.75 9V18.75L8.756 18.877C8.82 19.508 9.352 20 10 20H16.75L16.877 19.993C17.466 19.933 17.933 19.466 17.993 18.877L18 18.75V9L17.993 8.872ZM3 13.125V7C3 4.238 5.238 2 8 2H14.125L14.227 2.004C14.731 2.056 15.125 2.482 15.125 3C15.125 3.517 14.731 3.943 14.227 3.995L14.125 4H8C6.343 4 5 5.343 5 7V13.125C5 13.677 4.552 14.125 4 14.125C3.447 14.125 3 13.677 3 13.125ZM20 18.75L19.996 18.917C19.912 20.579 18.579 21.912 16.917 21.996L16.75 22H10C8.261 22 6.84 20.634 6.753 18.917L6.75 18.75V9C6.75 7.205 8.205 5.75 10 5.75H16.75L16.917 5.753C18.634 5.84 20 7.261 20 9V18.75Z" fill="currentColor"/></symbol>
+<symbol id="ds-Zalo-fill" viewBox="0 0 24 24"><path d="M10.213 8.778H6.297V9.618H9.014L6.335 12.938C6.251 13.061 6.19 13.175 6.19 13.435V13.648H9.885C10.068 13.648 10.221 13.496 10.221 13.312V12.862H7.366L9.885 9.702C9.923 9.656 9.991 9.572 10.022 9.534L10.037 9.511C10.182 9.297 10.213 9.114 10.213 8.893V8.778Z" fill="#0068FF"/><path d="M15.197 13.648H15.755V8.778H14.915V13.366C14.915 13.519 15.037 13.648 15.197 13.648Z" fill="#0068FF"/><path d="M18.236 9.832C17.175 9.832 16.312 10.694 16.312 11.755C16.312 12.816 17.175 13.679 18.236 13.679C19.297 13.679 20.159 12.816 20.159 11.755C20.159 10.694 19.297 9.832 18.236 9.832ZM18.236 12.893C17.61 12.893 17.106 12.389 17.106 11.763C17.106 11.137 17.61 10.633 18.236 10.633C18.862 10.633 19.366 11.137 19.366 11.763C19.366 12.389 18.862 12.893 18.236 12.893Z" fill="#0068FF"/><path fill-rule="evenodd" clip-rule="evenodd" d="M5.977 20.961C6.207 21.085 6.442 21.198 6.688 21.3C7.458 21.619 8.329 21.832 9.459 21.933C9.956 21.977 10.503 22 11.114 22H12.885C15.328 22 16.755 21.641 18.022 20.961C19.056 20.414 19.907 19.647 20.554 18.696C17.133 20.818 11.571 20.892 8 18.918C7.17 19.322 6 19.588 5.065 19.485C4.961 19.475 4.908 19.446 4.913 19.399C4.916 19.374 4.935 19.344 4.973 19.309C5.632 18.65 6.053 17.524 5.617 16.88C5.613 16.874 5.609 16.869 5.606 16.863C2.773 13.07 3.027 6.088 6.368 2.867C6.387 2.849 6.406 2.831 6.425 2.814C6.272 2.884 6.123 2.959 5.977 3.038C4.709 3.709 3.717 4.709 3.038 5.977C2.358 7.244 2 8.671 2 11.114V12.885C2 15.328 2.358 16.755 3.038 18.022C3.709 19.29 4.709 20.282 5.977 20.961Z" fill="#0068FF"/><path d="M11.205 11.771C11.205 12.389 11.709 12.893 12.327 12.893C12.953 12.893 13.449 12.389 13.449 11.771C13.449 11.152 12.946 10.649 12.327 10.649C11.709 10.649 11.205 11.152 11.205 11.771Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10.037 9.511C10.182 9.297 10.213 9.114 10.213 8.893V8.778H6.297V9.618H9.014L6.335 12.938C6.251 13.061 6.19 13.175 6.19 13.435V13.648H9.885C10.068 13.648 10.221 13.496 10.221 13.312V12.862H7.366L9.885 9.702C9.923 9.656 9.991 9.572 10.022 9.534L10.037 9.511ZM14.915 13.366C14.915 13.519 15.037 13.648 15.197 13.648H15.755V8.778H14.915V13.366ZM18.236 9.832C17.175 9.832 16.312 10.694 16.312 11.755C16.312 12.816 17.175 13.679 18.236 13.679C19.297 13.679 20.159 12.816 20.159 11.755C20.159 10.694 19.297 9.832 18.236 9.832ZM10.419 11.771C10.419 10.717 11.274 9.862 12.327 9.862C12.751 9.862 13.142 9.999 13.458 10.23V9.969H14.245V13.648H13.794C13.611 13.648 13.458 13.496 13.458 13.32V13.308C13.142 13.541 12.751 13.679 12.327 13.679C11.274 13.679 10.419 12.824 10.419 11.771ZM11.205 11.771C11.205 12.389 11.709 12.893 12.327 12.893C12.953 12.893 13.449 12.389 13.449 11.771C13.449 11.152 12.946 10.649 12.327 10.649C11.709 10.649 11.205 11.152 11.205 11.771ZM17.106 11.763C17.106 12.389 17.61 12.893 18.236 12.893C18.862 12.893 19.366 12.389 19.366 11.763C19.366 11.137 18.862 10.633 18.236 10.633C17.61 10.633 17.106 11.137 17.106 11.763Z" fill="#0068FF"/><path d="M18.236 12.893C17.61 12.893 17.106 12.389 17.106 11.763C17.106 11.137 17.61 10.633 18.236 10.633C18.862 10.633 19.366 11.137 19.366 11.763C19.366 12.389 18.862 12.893 18.236 12.893Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M8 18.918C11.571 20.892 17.133 20.818 20.554 18.696C20.7 18.481 20.836 18.256 20.961 18.022C21.641 16.755 22 15.328 22 12.885V11.114C22 8.671 21.641 7.244 20.961 5.977C20.29 4.709 19.29 3.717 18.022 3.038C16.755 2.358 15.328 2 12.885 2H11.106C8.954 2 7.584 2.28 6.425 2.814C6.406 2.831 6.387 2.849 6.368 2.867C3.027 6.088 2.773 13.07 5.606 16.863C5.609 16.869 5.613 16.874 5.617 16.88C6.053 17.524 5.632 18.65 4.973 19.309C4.935 19.344 4.916 19.374 4.913 19.399C4.908 19.446 4.961 19.475 5.065 19.485C6 19.588 7.17 19.322 8 18.918ZM10.213 8.778H6.297V9.618H9.014L6.335 12.938C6.251 13.061 6.19 13.175 6.19 13.435V13.648H9.885C10.068 13.648 10.221 13.496 10.221 13.312V12.862H7.366L9.885 9.702C9.923 9.656 9.991 9.572 10.022 9.534L10.037 9.511C10.182 9.297 10.213 9.114 10.213 8.893V8.778ZM15.197 13.648H15.755V8.778H14.915V13.366C14.915 13.519 15.037 13.648 15.197 13.648ZM18.236 9.832C17.175 9.832 16.312 10.694 16.312 11.755C16.312 12.816 17.175 13.679 18.236 13.679C19.297 13.679 20.159 12.816 20.159 11.755C20.159 10.694 19.297 9.832 18.236 9.832ZM12.327 9.862C11.274 9.862 10.419 10.717 10.419 11.771C10.419 12.824 11.274 13.679 12.327 13.679C12.751 13.679 13.142 13.541 13.458 13.308V13.32C13.458 13.496 13.611 13.648 13.794 13.648H14.245V9.969H13.458V10.23C13.142 9.999 12.751 9.862 12.327 9.862Z" fill="white"/></symbol>
+<symbol id="ds-Image-outline" viewBox="0 0 24 24"><path d="M20 17.397C19.932 17.364 19.867 17.324 19.806 17.275L19.73 17.207L15.937 13.414L11.582 17.769C11.191 18.16 10.558 18.16 10.168 17.769L8.625 16.226L5.177 19.672C5.529 19.879 5.937 20 6.375 20H17.625C18.936 20 20 18.936 20 17.625V17.397ZM8.75 8.062C8.75 7.682 8.442 7.375 8.062 7.375C7.682 7.375 7.375 7.682 7.375 8.062C7.375 8.442 7.682 8.75 8.062 8.75C8.442 8.75 8.75 8.442 8.75 8.062ZM20 6.375C20 5.063 18.936 4 17.625 4H6.375C5.063 4 4 5.063 4 6.375V17.625C4 17.75 4.011 17.872 4.03 17.992L7.917 14.105L7.994 14.037C8.386 13.716 8.965 13.739 9.332 14.105L10.875 15.648L15.23 11.293L15.306 11.224C15.699 10.904 16.278 10.926 16.644 11.293L20 14.648V6.375ZM10.75 8.062C10.75 9.546 9.546 10.75 8.062 10.75C6.578 10.75 5.375 9.546 5.375 8.062C5.375 6.578 6.578 5.375 8.062 5.375C9.546 5.375 10.75 6.578 10.75 8.062ZM22 17.625C22 20.041 20.041 22 17.625 22H6.375C3.958 22 2 20.041 2 17.625V6.375C2 3.958 3.958 2 6.375 2H17.625C20.041 2 22 3.958 22 6.375V17.625Z" fill="currentColor"/></symbol>
+<symbol id="ds-Location-outline" viewBox="0 0 24 24"><path d="M18 10.043C18 6.7 15.308 4 12 4C8.692 4 6 6.7 6 10.043C6 10.986 6.357 12.089 6.979 13.27C7.593 14.438 8.425 15.604 9.275 16.651C10.124 17.694 10.975 18.599 11.615 19.243C11.754 19.382 11.884 19.509 12 19.623C12.116 19.509 12.246 19.382 12.385 19.243C13.025 18.599 13.876 17.694 14.725 16.651C15.575 15.604 16.407 14.438 17.022 13.27C17.643 12.089 18 10.986 18 10.043ZM13.236 9.75C13.236 9.053 12.677 8.5 12 8.5C11.323 8.5 10.765 9.053 10.765 9.75C10.765 10.446 11.323 10.999 12 11C12.677 11 13.236 10.446 13.236 9.75ZM20 10.043C20 11.449 19.482 12.888 18.791 14.202C18.093 15.528 17.174 16.807 16.275 17.913C15.374 19.021 14.475 19.976 13.803 20.653C13.466 20.992 13.185 21.262 12.986 21.449C12.887 21.542 12.808 21.616 12.754 21.666C12.727 21.69 12.706 21.71 12.691 21.723C12.684 21.73 12.678 21.735 12.674 21.739C12.672 21.741 12.67 21.742 12.669 21.743L12.667 21.745L12 22.341L11.333 21.745L11.331 21.743C11.33 21.742 11.328 21.741 11.326 21.739C11.322 21.735 11.316 21.73 11.309 21.723C11.294 21.71 11.273 21.69 11.246 21.666C11.192 21.616 11.113 21.542 11.014 21.449C10.815 21.262 10.534 20.992 10.197 20.653C9.525 19.976 8.626 19.021 7.725 17.913C6.826 16.807 5.907 15.528 5.209 14.202C4.518 12.888 4 11.449 4 10.043C4 5.607 7.576 2 12 2C16.424 2 20 5.607 20 10.043ZM15.236 9.75C15.236 11.539 13.793 13 12 13C10.207 12.999 8.765 11.539 8.765 9.75C8.765 7.961 10.207 6.5 12 6.5C13.793 6.5 15.236 7.96 15.236 9.75Z" fill="currentColor"/></symbol>
+<symbol id="ds-Chevronleft-outline" viewBox="0 0 24 24"><path d="M8.224 12.63C7.904 12.238 7.926 11.659 8.292 11.293L13.292 6.293L13.368 6.224C13.761 5.904 14.34 5.926 14.706 6.293C15.072 6.659 15.095 7.238 14.775 7.63L14.706 7.707L10.413 12L14.706 16.293C15.097 16.683 15.097 17.316 14.706 17.707C14.316 18.097 13.683 18.097 13.292 17.707L8.292 12.707L8.224 12.63Z" fill="currentColor"/></symbol>
+</svg>
+
+
+<div class="fb-shell">
+  <!-- ===== BÊN TRÁI: Prototype ===== -->
+  <section class="fb-pane fb-pane-proto">
+    <header class="fb-bar" style="position:relative">
+      <div class="fb-bar-title">Prototype · <span data-bind="project.title"></span></div>
+      <button class="fb-bar-btn" id="fb-tweak" title="Tuỳ chỉnh hiển thị" aria-label="Tuỳ chỉnh hiển thị"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <button class="fb-bar-btn" id="fb-download" title="Tải file board (đã gồm chỉnh sửa)" aria-label="Tải file board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+      <button class="fb-bar-btn fb-edit" id="fb-edit" title="Bật/tắt chỉnh sửa mô tả">EDIT</button>
+      <div class="fb-pop" id="fb-pop" style="right:60px">
+        <div>Cỡ màn bên phải</div>
+        <div class="fb-pop-seg" id="fb-pv">
+          <button data-pv=".4">S</button><button data-pv=".5">M</button><button data-pv=".6">L</button>
+        </div>
+        <label><input type="checkbox" id="fb-show-behavior" checked> Hiện ô Hành vi</label>
+      </div>
+    </header>
+    <div class="fb-body">
+      <div class="fb-proto">
+        <aside class="fb-info">
+          <div class="fb-eyebrow" data-edit="project.eyebrow"></div>
+          <h1 class="fb-h1" data-edit="project.heading"></h1>
+          <p class="fb-summary" data-edit="project.summary"></p>
+          <div class="fb-sims" data-mount="sims"></div>
+          <div data-mount="toggles"></div>
+          <div class="fb-card">
+            <div class="fb-card-h">Trạng thái</div>
+            <ul class="fb-states" data-mount="states"></ul>
+          </div>
+          <p class="fb-notes" data-edit="project.notes"></p>
+        </aside>
+        <div class="fb-stage" data-mount="stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BÊN PHẢI: Mô tả flow ===== -->
+  <section class="fb-pane fb-pane-flow">
+    <header class="fb-bar">
+      <div class="fb-bar-title" data-mount="flow-title"></div>
+      <div class="fb-tabs" data-mount="tabs"></div>
+      <button class="fb-bar-btn" id="fb-expand" title="Phóng to phần mô tả" aria-label="Phóng to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+      <button class="fb-bar-btn" id="fb-export" title="Tải mô tả flow (.md)" aria-label="Tải mô tả flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+    </header>
+    <div class="fb-body">
+      <div class="fb-flow" data-mount="flow"></div>
+    </div>
+  </section>
+</div>
+
+<div class="fb-editbar">
+  <span>Đang chỉnh sửa · tự lưu trên trình duyệt này</span>
+  <button id="fb-copy-json" data-ds-raw="board chrome" style="background:#fff;color:#222">Copy JSON gửi Claude</button>
+  <button id="fb-clear-edits" data-ds-raw="board chrome" style="background:#3a3a3f;color:#fff">Xoá chỉnh sửa</button>
+  <button id="fb-edit-done" data-ds-raw="board chrome" style="background:#ffd400;color:#222">Xong</button>
+</div>
+
+<!-- ============================================================
+     DỮ LIỆU FLOW — Claude CHỈ điền phần này (xem references/layout-contract.md)
+     ============================================================ -->
+<script type="application/json" id="flow-data">
+{
+  "project": {
+    "slug": "lien-he-zalo-bubble-sdt",
+    "title": "Liên hệ Zalo từ bubble SĐT",
+    "eyebrow": "Prototype · Chợ Tốt",
+    "heading": "Nhận SĐT trong chat → Sao chép SĐT · mở Zalo · bấm số để gọi",
+    "summary": "Người nhận thấy bubble có SĐT trong chatroom. Nút Gọi được thay bằng nút Zalo để mở chat Zalo với số đó trong một chạm. Nút sao chép đổi nhãn thành \"Sao chép SĐT\" để rõ là chỉ chép số. Muốn gọi thì bấm vào số in đậm, gạch chân.",
+    "notes": "Bấm vào số in đậm để gọi, \"Sao chép SĐT\" để chép, \"Zalo\" để chuyển sang Zalo. Bật công tắc để xem trường hợp máy chưa cài Zalo. Màn 03 chỉ minh hoạ việc chuyển app, không vẽ lại giao diện Zalo.",
+    "product": "GDS",
+    "platform": "iOS",
+    "entry": {
+      "id": "00",
+      "label": "Chatroom (bubble chỉ có SĐT)"
+    },
+    "simulations": [
+      {
+        "label": "Giả lập nhận tin có SĐT",
+        "go": "00",
+        "primary": true
+      },
+      {
+        "label": "Giả lập SĐT nằm trong tin dài",
+        "go": "01"
+      }
+    ],
+    "toggles": [
+      {
+        "key": "no_zalo",
+        "label": "Giả lập máy chưa cài Zalo"
+      }
+    ]
+  },
+  "flows": [
+    {
+      "id": "F1",
+      "tab": "Flow 1",
+      "title": "Flow 1 · Liên hệ từ bubble số điện thoại",
+      "summary": "Nhận tin có SĐT → Sao chép SĐT, mở Zalo hoặc bấm số để gọi.",
+      "groups": [
+        {
+          "title": "Bubble số điện thoại",
+          "summary": "Bubble người nhận khi tin có SĐT (nhận diện theo STORY-005).",
+          "screens": [
+            {
+              "id": "00",
+              "label": "Chatroom (bubble chỉ có SĐT)",
+              "behavior": "Bubble người nhận hiện SĐT in đậm, gạch chân và 2 nút: Sao chép SĐT (Secondary) · Zalo (Black-Primary). Nút Gọi cũ được thay bằng Zalo.\nBấm vào số → hộp xác nhận gọi. Bấm Sao chép SĐT → chỉ chép số. Bấm Zalo → mở zalo.me/<số>.\nChỉ hiện ở bubble người nhận; bubble người gửi giữ nguyên.",
+              "next": {
+                "action": "Bấm Sao chép SĐT",
+                "to": "02"
+              }
+            },
+            {
+              "id": "01",
+              "label": "Chatroom (SĐT nằm trong tin dài)",
+              "behavior": "SĐT nằm giữa tin dài vẫn in đậm, gạch chân để tách khỏi phần chữ. Nhãn \"Sao chép SĐT\" cho biết nút chỉ chép số, không chép cả tin.\nSố có dấu cách hoặc dấu chấm được chuẩn hoá (0987 654 321 → 0987654321) trước khi chép, gọi hoặc mở Zalo.\nTin có nhiều SĐT: [cần chốt] mỗi số in đậm và gọi được; nút áp dụng cho số đầu tiên.",
+              "next": {
+                "action": "Bấm vào số",
+                "to": "04"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Sao chép SĐT",
+          "summary": "Phản hồi sau khi chép số.",
+          "screens": [
+            {
+              "id": "02",
+              "label": "Chatroom (toast đã sao chép SĐT)",
+              "behavior": "Chép riêng SĐT đã chuẩn hoá vào clipboard.\nToast \"Đã sao chép số điện thoại\" hiện 3 giây rồi tự ẩn.",
+              "next": {
+                "action": "Bấm Zalo",
+                "to": "03"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Mở Zalo",
+          "summary": "Chuyển sang Zalo với đúng số đã nhận.",
+          "screens": [
+            {
+              "id": "03",
+              "label": "Chuyển sang Zalo (đang mở)",
+              "behavior": "Mở https://zalo.me/<số đã chuẩn hoá>. Máy có Zalo → vào thẳng khung chat với số đó.\nMáy chưa cài Zalo → mở trang zalo.me trên trình duyệt (không có màn riêng).\nSố không đăng ký Zalo: Zalo tự báo, app không cần xử lý thêm [cần chốt].\nTrên status bar có \"◀ Chợ Tốt\" để quay lại app.",
+              "next": {
+                "action": "Quay lại, bấm vào số",
+                "to": "04"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Gọi",
+          "summary": "Gọi bằng cách bấm vào số.",
+          "screens": [
+            {
+              "id": "04",
+              "label": "Chatroom (hộp xác nhận gọi)",
+              "behavior": "Bấm vào số in đậm → mở tel:<số>; iOS hiện hộp xác nhận của hệ thống.\nHuỷ → về chatroom. Gọi → chuyển sang cuộc gọi.\nDesktop không có gọi: [cần chốt] số in đậm có bấm được hay không."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- ============================================================
+     MÀN HÌNH — mỗi trạng thái một <template data-screen="ID">.
+     Nội dung = phần bên trong .app-scroll (status bar + home indicator do runtime tự thêm).
+     Thuộc tính tuỳ chọn: data-sb-bg="var(--token)", data-sb-dark="true", data-no-home="true".
+     Lớp nổi (drawer, picker, dialog): bọc trong <div data-overlay>…</div>.
+     Tương tác: data-go="ID" · data-back · data-toast="Nội dung" [data-toast-ms="3000"] · data-toggle="class"
+     ============================================================ -->
+<template data-screen="00" data-sb-bg="var(--background-primary)">
+<div class="sc" data-ds-screen="chatroom" data-ds-platform="app" data-ds-vertical="GDS" data-ds-surface="page" data-ds-size="375x812">
+<div class="top" data-ds-context="reference">
+  <div class="nav">
+    <button class="ib" aria-label="Quay lại" data-ds="Icon Button" data-ds-size="40" data-ds-icon="Arrowleft-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-Arrowleft-outline"/></svg></button>
+    <div class="av t-label-section" data-ds="Avatar" data-ds-size="40" data-ds-typo="label-section" data-ds-color="text-brand">NP</div>
+    <div class="who">
+      <div class="t-label-page" data-ds-typo="label-page" data-ds-color="text-primary">Nhung Pham</div>
+      <div class="online t-body-section" data-ds-typo="body-section" data-ds-color="text-success"><span class="dot"></span>Đang hoạt động</div>
+    </div>
+    <button class="ib" aria-label="Gắn nhãn" data-ds="Icon Button" data-ds-size="40" data-ds-icon="tag-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-tag-outline"/></svg></button>
+    <button class="ib" aria-label="Tuỳ chọn" data-ds="Icon Button" data-ds-size="40" data-ds-icon="Listview-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-Listview-outline"/></svg></button>
+  </div>
+  <div class="ad">
+    <div class="ad-img"></div>
+    <div class="ad-b">
+      <div class="ad-t t-body-section" data-ds-typo="body-section" data-ds-color="text-secondary">BÁN 2PN MASTERI THẢO ĐIỀN VIEW SÔNG</div>
+      <div class="t-display-price" data-ds-typo="display-price" data-ds-color="text-primary">7 tỷ</div>
+    </div>
+    <span class="pill-brand t-label-section" data-ds="Button" data-ds-type="Primary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-typo="label-section" data-ds-color="text-on-background">Đã bán / Ẩn tin</span>
+  </div>
+</div>
+<div class="thread">
+<div class="msg me t-body-page" data-ds-context="reference" data-ds-typo="body-page" data-ds-color="text-primary">Bạn cho mình xin số điện thoại để dễ liên hệ nhé</div>
+<div class="stamp t-body-caption" data-ds-context="reference" data-ds-typo="body-caption" data-ds-color="text-tertiary">14:23 | Đã đọc <svg class="ds-icon ds-icon--16" aria-hidden="true" style="color:var(--icon-tertiary)"><use href="#ds-CircleCheck-fill"/></svg></div>
+<div class="msg them" data-ds="Phone bubble" data-ds-mode="partial" data-ds-screen="chatroom" data-ds-insert="after:message-text" data-ds-gap="?? confirm" data-ds-pad="padding-small-12" data-ds-radius="radius-card" data-ds-bg="background-primary" data-ds-visible-if="Tin nhận được có SĐT; bubble người gửi không có nút">
+  <div class="t-body-page" data-ds-typo="body-page" data-ds-color="text-primary">Mình gửi SĐT <button class="phone" data-go="04" data-ds="Phone link" data-ds-typo="label-page" data-ds-color="text-primary" data-ds-raw="Bold 700 + underline trên nền body-page: định dạng số điện thoại được nhận diện" data-ds-on-tap="Mở hộp xác nhận gọi của hệ thống (tel:)" aria-label="Gọi 0987654321">0987654321</button></div>
+  <div class="actions" data-ds="Phone bubble actions" data-ds-composite="Button Secondary M-32 pill + Button Black-Primary M-32 pill" data-ds-gap="gap-x-small-8">
+    <button class="btn btn-secondary t-label-section" data-role="copy" data-go="02" data-ds="Button" data-ds-type="Secondary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-icon="Duplicate-outline" data-ds-typo="label-section" data-ds-color="text-primary" data-ds-on-tap="Chép riêng SĐT vào clipboard → toast 'Đã sao chép số điện thoại'"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Duplicate-outline"/></svg>Sao chép SĐT</button>
+    <button class="btn btn-black t-label-section" data-role="zalo" data-ds="Button" data-ds-type="Black - Primary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-icon="Zalo-fill" data-ds-typo="label-section" data-ds-color="text-blank" data-ds-on-tap="Mở https://zalo.me/{SĐT chuẩn hoá}; máy chưa cài Zalo thì mở trên trình duyệt"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Zalo-fill"/></svg>Zalo</button>
+  </div>
+</div>
+</div>
+<div class="qr" data-ds-context="reference">
+  <span class="chip t-tagline-section" data-ds="Chip" data-ds-type="Outline" data-ds-size="M-32" data-ds-typo="tagline-section">Hàng này còn nhé bạn</span>
+  <span class="chip t-tagline-section" data-ds="Chip" data-ds-type="Outline" data-ds-size="M-32" data-ds-typo="tagline-section">Bạn muốn xem lúc nào?</span>
+</div>
+<div class="composer" data-ds-context="reference">
+  <div class="ph t-body-page" data-ds-typo="body-page" data-ds-color="text-tertiary">Nhập tin nhắn ...</div>
+  <div class="tools">
+    <span class="chip-fill t-tagline-caption" data-ds="Chip" data-ds-type="Fill" data-ds-size="M-32" data-ds-icon="Image-outline" data-ds-typo="tagline-caption"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Image-outline"/></svg>Hình/Video</span>
+    <span class="chip-fill t-tagline-caption" data-ds="Chip" data-ds-type="Fill" data-ds-size="M-32" data-ds-icon="Location-outline" data-ds-typo="tagline-caption"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Location-outline"/></svg>Địa chỉ</span>
+  </div>
+</div>
+</div>
+</template>
+<template data-screen="01" data-sb-bg="var(--background-primary)">
+<div class="sc" data-ds-screen="chatroom" data-ds-platform="app" data-ds-vertical="GDS" data-ds-surface="page" data-ds-size="375x812">
+<div class="top" data-ds-context="reference">
+  <div class="nav">
+    <button class="ib" aria-label="Quay lại" data-ds="Icon Button" data-ds-size="40" data-ds-icon="Arrowleft-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-Arrowleft-outline"/></svg></button>
+    <div class="av t-label-section" data-ds="Avatar" data-ds-size="40" data-ds-typo="label-section" data-ds-color="text-brand">NP</div>
+    <div class="who">
+      <div class="t-label-page" data-ds-typo="label-page" data-ds-color="text-primary">Nhung Pham</div>
+      <div class="online t-body-section" data-ds-typo="body-section" data-ds-color="text-success"><span class="dot"></span>Đang hoạt động</div>
+    </div>
+    <button class="ib" aria-label="Gắn nhãn" data-ds="Icon Button" data-ds-size="40" data-ds-icon="tag-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-tag-outline"/></svg></button>
+    <button class="ib" aria-label="Tuỳ chọn" data-ds="Icon Button" data-ds-size="40" data-ds-icon="Listview-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-Listview-outline"/></svg></button>
+  </div>
+  <div class="ad">
+    <div class="ad-img"></div>
+    <div class="ad-b">
+      <div class="ad-t t-body-section" data-ds-typo="body-section" data-ds-color="text-secondary">BÁN 2PN MASTERI THẢO ĐIỀN VIEW SÔNG</div>
+      <div class="t-display-price" data-ds-typo="display-price" data-ds-color="text-primary">7 tỷ</div>
+    </div>
+    <span class="pill-brand t-label-section" data-ds="Button" data-ds-type="Primary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-typo="label-section" data-ds-color="text-on-background">Đã bán / Ẩn tin</span>
+  </div>
+</div>
+<div class="thread">
+<div class="msg me t-body-page" data-ds-context="reference" data-ds-typo="body-page" data-ds-color="text-primary">Bạn cho mình xin số điện thoại để dễ liên hệ nhé</div>
+<div class="stamp t-body-caption" data-ds-context="reference" data-ds-typo="body-caption" data-ds-color="text-tertiary">14:23 | Đã đọc <svg class="ds-icon ds-icon--16" aria-hidden="true" style="color:var(--icon-tertiary)"><use href="#ds-CircleCheck-fill"/></svg></div>
+<div class="msg them" data-ds="Phone bubble" data-ds-mode="partial" data-ds-screen="chatroom" data-ds-insert="after:message-text" data-ds-gap="?? confirm" data-ds-pad="padding-small-12" data-ds-radius="radius-card" data-ds-bg="background-primary" data-ds-visible-if="Tin nhận được có SĐT; bubble người gửi không có nút">
+  <div class="t-body-page" data-ds-typo="body-page" data-ds-color="text-primary">Căn này vẫn còn nhé bạn. Cuối tuần mình đều ở Thảo Điền, bạn muốn xem nhà thì gọi mình số <button class="phone" data-go="04" data-ds="Phone link" data-ds-typo="label-page" data-ds-color="text-primary" data-ds-raw="Bold 700 + underline trên nền body-page: định dạng số điện thoại được nhận diện" data-ds-on-tap="Mở hộp xác nhận gọi của hệ thống (tel:)" aria-label="Gọi 0987 654 321">0987 654 321</button> hoặc nhắn Zalo cũng được.</div>
+  <div class="actions" data-ds="Phone bubble actions" data-ds-composite="Button Secondary M-32 pill + Button Black-Primary M-32 pill" data-ds-gap="gap-x-small-8">
+    <button class="btn btn-secondary t-label-section" data-role="copy" data-go="02" data-ds="Button" data-ds-type="Secondary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-icon="Duplicate-outline" data-ds-typo="label-section" data-ds-color="text-primary" data-ds-on-tap="Chép riêng SĐT vào clipboard → toast 'Đã sao chép số điện thoại'"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Duplicate-outline"/></svg>Sao chép SĐT</button>
+    <button class="btn btn-black t-label-section" data-role="zalo" data-ds="Button" data-ds-type="Black - Primary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-icon="Zalo-fill" data-ds-typo="label-section" data-ds-color="text-blank" data-ds-on-tap="Mở https://zalo.me/{SĐT chuẩn hoá}; máy chưa cài Zalo thì mở trên trình duyệt"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Zalo-fill"/></svg>Zalo</button>
+  </div>
+</div>
+</div>
+<div class="qr" data-ds-context="reference">
+  <span class="chip t-tagline-section" data-ds="Chip" data-ds-type="Outline" data-ds-size="M-32" data-ds-typo="tagline-section">Hàng này còn nhé bạn</span>
+  <span class="chip t-tagline-section" data-ds="Chip" data-ds-type="Outline" data-ds-size="M-32" data-ds-typo="tagline-section">Bạn muốn xem lúc nào?</span>
+</div>
+<div class="composer" data-ds-context="reference">
+  <div class="ph t-body-page" data-ds-typo="body-page" data-ds-color="text-tertiary">Nhập tin nhắn ...</div>
+  <div class="tools">
+    <span class="chip-fill t-tagline-caption" data-ds="Chip" data-ds-type="Fill" data-ds-size="M-32" data-ds-icon="Image-outline" data-ds-typo="tagline-caption"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Image-outline"/></svg>Hình/Video</span>
+    <span class="chip-fill t-tagline-caption" data-ds="Chip" data-ds-type="Fill" data-ds-size="M-32" data-ds-icon="Location-outline" data-ds-typo="tagline-caption"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Location-outline"/></svg>Địa chỉ</span>
+  </div>
+</div>
+</div>
+</template>
+<template data-screen="02" data-sb-bg="var(--background-primary)">
+<div class="sc" data-ds-screen="chatroom" data-ds-platform="app" data-ds-vertical="GDS" data-ds-surface="page" data-ds-size="375x812">
+<div class="top" data-ds-context="reference">
+  <div class="nav">
+    <button class="ib" aria-label="Quay lại" data-ds="Icon Button" data-ds-size="40" data-ds-icon="Arrowleft-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-Arrowleft-outline"/></svg></button>
+    <div class="av t-label-section" data-ds="Avatar" data-ds-size="40" data-ds-typo="label-section" data-ds-color="text-brand">NP</div>
+    <div class="who">
+      <div class="t-label-page" data-ds-typo="label-page" data-ds-color="text-primary">Nhung Pham</div>
+      <div class="online t-body-section" data-ds-typo="body-section" data-ds-color="text-success"><span class="dot"></span>Đang hoạt động</div>
+    </div>
+    <button class="ib" aria-label="Gắn nhãn" data-ds="Icon Button" data-ds-size="40" data-ds-icon="tag-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-tag-outline"/></svg></button>
+    <button class="ib" aria-label="Tuỳ chọn" data-ds="Icon Button" data-ds-size="40" data-ds-icon="Listview-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-Listview-outline"/></svg></button>
+  </div>
+  <div class="ad">
+    <div class="ad-img"></div>
+    <div class="ad-b">
+      <div class="ad-t t-body-section" data-ds-typo="body-section" data-ds-color="text-secondary">BÁN 2PN MASTERI THẢO ĐIỀN VIEW SÔNG</div>
+      <div class="t-display-price" data-ds-typo="display-price" data-ds-color="text-primary">7 tỷ</div>
+    </div>
+    <span class="pill-brand t-label-section" data-ds="Button" data-ds-type="Primary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-typo="label-section" data-ds-color="text-on-background">Đã bán / Ẩn tin</span>
+  </div>
+</div>
+<div class="thread">
+<div class="msg me t-body-page" data-ds-context="reference" data-ds-typo="body-page" data-ds-color="text-primary">Bạn cho mình xin số điện thoại để dễ liên hệ nhé</div>
+<div class="stamp t-body-caption" data-ds-context="reference" data-ds-typo="body-caption" data-ds-color="text-tertiary">14:23 | Đã đọc <svg class="ds-icon ds-icon--16" aria-hidden="true" style="color:var(--icon-tertiary)"><use href="#ds-CircleCheck-fill"/></svg></div>
+<div class="msg them" data-ds="Phone bubble" data-ds-mode="partial" data-ds-screen="chatroom" data-ds-insert="after:message-text" data-ds-gap="?? confirm" data-ds-pad="padding-small-12" data-ds-radius="radius-card" data-ds-bg="background-primary" data-ds-visible-if="Tin nhận được có SĐT; bubble người gửi không có nút">
+  <div class="t-body-page" data-ds-typo="body-page" data-ds-color="text-primary">Mình gửi SĐT <button class="phone" data-go="04" data-ds="Phone link" data-ds-typo="label-page" data-ds-color="text-primary" data-ds-raw="Bold 700 + underline trên nền body-page: định dạng số điện thoại được nhận diện" data-ds-on-tap="Mở hộp xác nhận gọi của hệ thống (tel:)" aria-label="Gọi 0987654321">0987654321</button></div>
+  <div class="actions" data-ds="Phone bubble actions" data-ds-composite="Button Secondary M-32 pill + Button Black-Primary M-32 pill" data-ds-gap="gap-x-small-8">
+    <button class="btn btn-secondary t-label-section" data-role="copy" data-go="02" data-ds="Button" data-ds-type="Secondary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-icon="Duplicate-outline" data-ds-typo="label-section" data-ds-color="text-primary" data-ds-on-tap="Chép riêng SĐT vào clipboard → toast 'Đã sao chép số điện thoại'"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Duplicate-outline"/></svg>Sao chép SĐT</button>
+    <button class="btn btn-black t-label-section" data-role="zalo" data-ds="Button" data-ds-type="Black - Primary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-icon="Zalo-fill" data-ds-typo="label-section" data-ds-color="text-blank" data-ds-on-tap="Mở https://zalo.me/{SĐT chuẩn hoá}; máy chưa cài Zalo thì mở trên trình duyệt"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Zalo-fill"/></svg>Zalo</button>
+  </div>
+</div>
+</div>
+<div class="qr" data-ds-context="reference">
+  <span class="chip t-tagline-section" data-ds="Chip" data-ds-type="Outline" data-ds-size="M-32" data-ds-typo="tagline-section">Hàng này còn nhé bạn</span>
+  <span class="chip t-tagline-section" data-ds="Chip" data-ds-type="Outline" data-ds-size="M-32" data-ds-typo="tagline-section">Bạn muốn xem lúc nào?</span>
+</div>
+<div class="composer" data-ds-context="reference">
+  <div class="ph t-body-page" data-ds-typo="body-page" data-ds-color="text-tertiary">Nhập tin nhắn ...</div>
+  <div class="tools">
+    <span class="chip-fill t-tagline-caption" data-ds="Chip" data-ds-type="Fill" data-ds-size="M-32" data-ds-icon="Image-outline" data-ds-typo="tagline-caption"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Image-outline"/></svg>Hình/Video</span>
+    <span class="chip-fill t-tagline-caption" data-ds="Chip" data-ds-type="Fill" data-ds-size="M-32" data-ds-icon="Location-outline" data-ds-typo="tagline-caption"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Location-outline"/></svg>Địa chỉ</span>
+  </div>
+</div>
+</div><div data-overlay><div class="announcer t-label-section" data-ds="Toast" data-ds-raw="custom: DS chưa có toast nền tối" data-ds-typo="label-section" data-ds-color="text-blank" data-ds-content-rule="tự ẩn sau 3000ms"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-CircleCheck-fill"/></svg>Đã sao chép số điện thoại</div></div>
+</template>
+<template data-screen="03" data-sb-bg="var(--background-primary)">
+<div class="sc" data-ds-screen="zalo-handoff" data-ds-context="reference" data-ds-raw="Màn minh hoạ việc chuyển sang app Zalo, không phải màn của Chợ Tốt" data-ds-platform="app" data-ds-vertical="GDS" data-ds-surface="page" data-ds-size="375x812">
+  <button class="backlink t-tagline-annotation" data-back aria-label="Quay lại Chợ Tốt"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="#ds-Chevronleft-outline"/></svg>Chợ Tốt</button>
+  <div class="handoff">
+    <svg class="ds-icon" aria-hidden="true"><use href="#ds-Zalo-fill"/></svg>
+    <div class="t-header-page">Đang mở Zalo</div>
+    <p class="t-body-section">Khung chat Zalo với số 0987654321 mở ra ở đây.<br>Máy chưa cài Zalo thì trang zalo.me mở trên trình duyệt.</p>
+    <button class="btn-ter t-label-section" data-back>Quay lại Chợ Tốt</button>
+  </div>
+</div>
+</template>
+<template data-screen="04" data-sb-bg="var(--background-primary)">
+<div class="sc" data-ds-screen="chatroom" data-ds-platform="app" data-ds-vertical="GDS" data-ds-surface="page" data-ds-size="375x812">
+<div class="top" data-ds-context="reference">
+  <div class="nav">
+    <button class="ib" aria-label="Quay lại" data-ds="Icon Button" data-ds-size="40" data-ds-icon="Arrowleft-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-Arrowleft-outline"/></svg></button>
+    <div class="av t-label-section" data-ds="Avatar" data-ds-size="40" data-ds-typo="label-section" data-ds-color="text-brand">NP</div>
+    <div class="who">
+      <div class="t-label-page" data-ds-typo="label-page" data-ds-color="text-primary">Nhung Pham</div>
+      <div class="online t-body-section" data-ds-typo="body-section" data-ds-color="text-success"><span class="dot"></span>Đang hoạt động</div>
+    </div>
+    <button class="ib" aria-label="Gắn nhãn" data-ds="Icon Button" data-ds-size="40" data-ds-icon="tag-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-tag-outline"/></svg></button>
+    <button class="ib" aria-label="Tuỳ chọn" data-ds="Icon Button" data-ds-size="40" data-ds-icon="Listview-outline"><svg class="ds-icon" aria-hidden="true"><use href="#ds-Listview-outline"/></svg></button>
+  </div>
+  <div class="ad">
+    <div class="ad-img"></div>
+    <div class="ad-b">
+      <div class="ad-t t-body-section" data-ds-typo="body-section" data-ds-color="text-secondary">BÁN 2PN MASTERI THẢO ĐIỀN VIEW SÔNG</div>
+      <div class="t-display-price" data-ds-typo="display-price" data-ds-color="text-primary">7 tỷ</div>
+    </div>
+    <span class="pill-brand t-label-section" data-ds="Button" data-ds-type="Primary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-typo="label-section" data-ds-color="text-on-background">Đã bán / Ẩn tin</span>
+  </div>
+</div>
+<div class="thread">
+<div class="msg me t-body-page" data-ds-context="reference" data-ds-typo="body-page" data-ds-color="text-primary">Bạn cho mình xin số điện thoại để dễ liên hệ nhé</div>
+<div class="stamp t-body-caption" data-ds-context="reference" data-ds-typo="body-caption" data-ds-color="text-tertiary">14:23 | Đã đọc <svg class="ds-icon ds-icon--16" aria-hidden="true" style="color:var(--icon-tertiary)"><use href="#ds-CircleCheck-fill"/></svg></div>
+<div class="msg them" data-ds="Phone bubble" data-ds-mode="partial" data-ds-screen="chatroom" data-ds-insert="after:message-text" data-ds-gap="?? confirm" data-ds-pad="padding-small-12" data-ds-radius="radius-card" data-ds-bg="background-primary" data-ds-visible-if="Tin nhận được có SĐT; bubble người gửi không có nút">
+  <div class="t-body-page" data-ds-typo="body-page" data-ds-color="text-primary">Mình gửi SĐT <button class="phone" data-go="04" data-ds="Phone link" data-ds-typo="label-page" data-ds-color="text-primary" data-ds-raw="Bold 700 + underline trên nền body-page: định dạng số điện thoại được nhận diện" data-ds-on-tap="Mở hộp xác nhận gọi của hệ thống (tel:)" aria-label="Gọi 0987654321">0987654321</button></div>
+  <div class="actions" data-ds="Phone bubble actions" data-ds-composite="Button Secondary M-32 pill + Button Black-Primary M-32 pill" data-ds-gap="gap-x-small-8">
+    <button class="btn btn-secondary t-label-section" data-role="copy" data-go="02" data-ds="Button" data-ds-type="Secondary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-icon="Duplicate-outline" data-ds-typo="label-section" data-ds-color="text-primary" data-ds-on-tap="Chép riêng SĐT vào clipboard → toast 'Đã sao chép số điện thoại'"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Duplicate-outline"/></svg>Sao chép SĐT</button>
+    <button class="btn btn-black t-label-section" data-role="zalo" data-ds="Button" data-ds-type="Black - Primary" data-ds-size="M-32" data-ds-state="Active" data-ds-pill="true" data-ds-icon="Zalo-fill" data-ds-typo="label-section" data-ds-color="text-blank" data-ds-on-tap="Mở https://zalo.me/{SĐT chuẩn hoá}; máy chưa cài Zalo thì mở trên trình duyệt"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Zalo-fill"/></svg>Zalo</button>
+  </div>
+</div>
+</div>
+<div class="qr" data-ds-context="reference">
+  <span class="chip t-tagline-section" data-ds="Chip" data-ds-type="Outline" data-ds-size="M-32" data-ds-typo="tagline-section">Hàng này còn nhé bạn</span>
+  <span class="chip t-tagline-section" data-ds="Chip" data-ds-type="Outline" data-ds-size="M-32" data-ds-typo="tagline-section">Bạn muốn xem lúc nào?</span>
+</div>
+<div class="composer" data-ds-context="reference">
+  <div class="ph t-body-page" data-ds-typo="body-page" data-ds-color="text-tertiary">Nhập tin nhắn ...</div>
+  <div class="tools">
+    <span class="chip-fill t-tagline-caption" data-ds="Chip" data-ds-type="Fill" data-ds-size="M-32" data-ds-icon="Image-outline" data-ds-typo="tagline-caption"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Image-outline"/></svg>Hình/Video</span>
+    <span class="chip-fill t-tagline-caption" data-ds="Chip" data-ds-type="Fill" data-ds-size="M-32" data-ds-icon="Location-outline" data-ds-typo="tagline-caption"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="#ds-Location-outline"/></svg>Địa chỉ</span>
+  </div>
+</div>
+</div><div data-overlay><div class="scrim" data-ds-context="reference" data-ds-raw="iOS system alert (tel:), không thuộc DS">
+  <div class="alert" role="dialog" aria-label="Xác nhận gọi">
+    <div class="alert-b"><div class="t-label-page">0987654321</div><p class="t-body-section">Gọi cho Nhung Pham</p></div>
+    <div class="alert-a"><button class="t-tagline-section" data-back>Huỷ</button><button class="t-label-page" data-back data-toast="Đang gọi 0987654321…">Gọi</button></div>
+  </div></div></div>
+</template>
+
+<!-- ============================================================
+     HOOK TƯƠNG TÁC (tuỳ chọn) — logic riêng từng màn.
+     SCREEN_HOOKS[id](root, api): root = .iphone-screen của màn;
+     api = { go, back, toast, sim, preview }  (preview=true khi render thumbnail bên phải)
+     ============================================================ -->
+<script id="screen-hooks">
+window.SCREEN_HOOKS = (function () {
+  function wire(root, api) {
+    if (api.preview) return;
+    var z = root.querySelector('[data-role="zalo"]');
+    if (z) z.addEventListener('click', function () {
+      if (api.sim.no_zalo) { api.go('03'); api.toast('Chưa cài Zalo: mở zalo.me/0987654321 trên Safari', 3000); return; }
+      api.go('03');
+    });
+  }
+  return {
+    "00": wire,
+    "01": wire,
+    "02": function (root, api) {
+      wire(root, api);
+      if (api.preview) return;
+      setTimeout(function () { if (root.isConnected && root.querySelector('.announcer')) api.go('00'); }, 3000);
+    },
+    "04": wire
+  };
+})();
+</script>
+
+<!-- ============================================================
+     RUNTIME CỦA BOARD — KHÔNG SỬA.
+     ============================================================ -->
+<script id="fb-runtime">
+(function () {
+  var dataEl = document.getElementById('flow-data');
+  var FLOW = JSON.parse(dataEl.textContent);
+  var P = FLOW.project || (FLOW.project = {});
+  var KEY = 'flowboard:' + (P.slug || P.title || 'board');
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function getP(o, p) { return p.split('.').reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
+  function setP(o, p, v) { var ks = p.split('.'), last = ks.pop(), t = ks.reduce(function (a, k) { return a == null ? a : a[k]; }, o); if (t != null) t[last] = v; }
+  var ORIGINAL = JSON.parse(JSON.stringify(FLOW));
+  var edits = lsGet(KEY, {});
+  Object.keys(edits).forEach(function (p) { if (getP(FLOW, p) !== undefined) setP(FLOW, p, edits[p]); });
+  var prefs = lsGet(KEY + ':prefs', { pv: '.5', behavior: true });
+
+  var TPL = {};
+  document.querySelectorAll('template[data-screen]').forEach(function (t) { TPL[t.getAttribute('data-screen')] = t; });
+  var HOOKS = window.SCREEN_HOOKS || {};
+  var SIM = {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var mount = function (n) { return $('[data-mount="' + n + '"]'); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // ---- index màn ----
+  var INDEX = {};
+  (FLOW.flows || []).forEach(function (f, fi) {
+    (f.groups || []).forEach(function (g, gi) {
+      (g.screens || []).forEach(function (s, si) { INDEX[s.id] = { flow: fi, path: 'flows.' + fi + '.groups.' + gi + '.screens.' + si, s: s }; });
+    });
+  });
+  function labelOf(id) { if (P.entry && P.entry.id === id) return P.entry.label; return INDEX[id] ? INDEX[id].s.label : id; }
+
+  // ---- khung iPhone ----
+  var SB = '<span>9:41</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="17" height="12" viewBox="0 0 17 12" fill="none"><path d="M8.5 2.7c2.4 0 4.6.9 6.3 2.5l1.6-1.7C14.3 1.5 11.5.3 8.5.3S2.7 1.5.6 3.5l1.6 1.7C3.9 3.6 6.1 2.7 8.5 2.7Zm0 4.1c1.3 0 2.5.5 3.4 1.4l1.7-1.7c-1.4-1.3-3.2-2.1-5.1-2.1s-3.7.8-5.1 2.1l1.7 1.7c.9-.9 2.1-1.4 3.4-1.4Zm2 3.4L8.5 12l-2-1.8c.5-.6 1.2-.9 2-.9s1.5.3 2 .9Z" fill="currentColor"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><path d="M23.5 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" fill-opacity=".4"/></svg></span>';
+  function makePhone() {
+    var ph = el('div', 'iphone'); ph.setAttribute('data-ds-context', 'reference');
+    var scr = el('div', 'iphone-screen');
+    var di = el('div', 'dynamic-island'); di.setAttribute('data-ds-context', 'reference');
+    var scroll = el('div', 'app-scroll');
+    var ov = el('div', 'fb-overlay');
+    var toast = el('div', 'fb-toast'); toast.setAttribute('role', 'status');
+    scr.append(di, scroll, ov, toast); ph.appendChild(scr);
+    return ph;
+  }
+  function fillPhone(ph, id, preview) {
+    var scr = ph.querySelector('.iphone-screen'), scroll = ph.querySelector('.app-scroll'), ov = ph.querySelector('.fb-overlay');
+    scroll.innerHTML = ''; ov.innerHTML = ''; scroll.scrollTop = 0;
+    var t = TPL[id];
+    if (!t) { scroll.appendChild(el('div', 'fb-missing', 'Chưa có màn "' + id + '"')); return scr; }
+    scroll.setAttribute('data-ds-screen', id);
+    var sbg = t.getAttribute('data-sb-bg'), dark = t.getAttribute('data-sb-dark') === 'true';
+    scr.style.setProperty('--sb-bg', sbg || ''); scr.style.setProperty('--sb-fg', dark ? '#fff' : '');
+    scr.style.setProperty('--hi-bg', dark ? 'rgba(255,255,255,.85)' : '');
+    var sb = el('div', 'ios-statusbar'); sb.setAttribute('data-ds-context', 'reference'); sb.innerHTML = SB;
+    var content = t.content.cloneNode(true);
+    var overlays = content.querySelectorAll('[data-overlay]');
+    scroll.appendChild(sb); scroll.appendChild(content);
+    overlays.forEach(function (o) { ov.appendChild(o); });
+    if (t.getAttribute('data-no-home') !== 'true') { var hi = el('div', 'home-indicator'); hi.setAttribute('data-ds-context', 'reference'); scroll.appendChild(hi); }
+    if (HOOKS[id]) { try { HOOKS[id](scr, api(scr, !!preview)); } catch (e) { console.error('Hook ' + id, e); } }
+    return scr;
+  }
+
+  // ---- điều hướng ----
+  var live = null, cur = null, hist = [], curFlow = 0, toastTimer = null;
+  function api(scr, preview) { return { go: go, back: back, toast: toast, sim: SIM, preview: preview, root: scr }; }
+  function toast(msg, ms) {
+    if (!live) return; var t = live.querySelector('.fb-toast');
+    t.textContent = msg; t.classList.add('is-show'); clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-show'); }, ms || 3000);
+  }
+  function go(id, opt) {
+    opt = opt || {};
+    if (cur && opt.push !== false) hist.push(cur);
+    cur = id;
+    var info = INDEX[id];
+    if (info && info.flow !== curFlow) { curFlow = info.flow; renderFlow(); renderStates(); }
+    fillPhone(live, id, false);
+    markActive(opt.from === 'list');
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  function back() { if (hist.length) go(hist.pop(), { push: false }); }
+  function reset() {
+    hist = []; Object.keys(SIM).forEach(function (k) { SIM[k] = false; });
+    document.querySelectorAll('[data-sim-toggle]').forEach(function (c) { c.checked = false; });
+    go(firstId(), { push: false });
+  }
+  function firstId() {
+    if (P.entry && TPL[P.entry.id]) return P.entry.id;
+    var f = FLOW.flows && FLOW.flows[curFlow];
+    return f && f.groups[0] && f.groups[0].screens[0] ? f.groups[0].screens[0].id : Object.keys(TPL)[0];
+  }
+  function markActive(scroll) {
+    document.querySelectorAll('.fb-state, .fb-scard').forEach(function (n) {
+      var on = n.getAttribute('data-id') === cur; n.classList.toggle('is-active', on);
+      if (on && scroll && n.classList.contains('fb-scard')) n.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+  }
+
+  // ---- bên trái ----
+  function renderLeft() {
+    document.querySelectorAll('[data-bind]').forEach(function (n) { n.textContent = getP(FLOW, n.getAttribute('data-bind')) || ''; });
+    document.querySelectorAll('.fb-info [data-edit]').forEach(function (n) { if (document.activeElement !== n) n.textContent = getP(FLOW, n.getAttribute('data-edit')) || ''; });
+    var sims = mount('sims'); sims.innerHTML = '';
+    (P.simulations || []).forEach(function (s) {
+      var b = el('button', 'fb-sim' + (s.primary ? ' is-primary' : ''), s.label);
+      b.onclick = function () { if (s.go) go(s.go); if (s.toast) toast(s.toast, s.toastMs); };
+      sims.appendChild(b);
+    });
+    var rb = el('button', 'fb-sim', '↻  Đặt lại'); rb.onclick = reset; sims.appendChild(rb);
+    var tg = mount('toggles'); tg.innerHTML = '';
+    (P.toggles || []).forEach(function (t) {
+      var l = el('label', 'fb-toggle'); var c = el('input'); c.type = 'checkbox'; c.setAttribute('data-sim-toggle', t.key);
+      c.checked = !!SIM[t.key]; c.onchange = function () { SIM[t.key] = c.checked; };
+      l.append(c, document.createTextNode(t.label)); tg.appendChild(l);
+    });
+    renderStates();
+  }
+  function renderStates() {
+    var ul = mount('states'); ul.innerHTML = '';
+    var ids = [];
+    if (P.entry && P.entry.id) ids.push(P.entry.id);
+    var f = FLOW.flows[curFlow];
+    if (f) f.groups.forEach(function (g) { g.screens.forEach(function (s) { if (ids.indexOf(s.id) < 0) ids.push(s.id); }); });
+    ids.forEach(function (id) {
+      var li = el('li', 'fb-state', id + ' · ' + labelOf(id)); li.setAttribute('data-id', id);
+      li.onclick = function () { go(id, { from: 'list' }); }; ul.appendChild(li);
+    });
+    markActive(false);
+  }
+
+  // ---- bên phải ----
+  function editable(node, path) { node.setAttribute('data-edit', path); node.textContent = getP(FLOW, path) || ''; return node; }
+  function renderFlow() {
+    var tabs = mount('tabs'); tabs.innerHTML = '';
+    if (FLOW.flows.length > 1) FLOW.flows.forEach(function (f, i) {
+      var b = el('button', 'fb-tab' + (i === curFlow ? ' is-active' : ''), f.tab || ('Flow ' + (i + 1)));
+      b.onclick = function () { curFlow = i; renderFlow(); renderStates(); go(firstOfFlow(i), { push: false }); };
+      tabs.appendChild(b);
+    });
+    var f = FLOW.flows[curFlow], base = 'flows.' + curFlow;
+    mount('flow-title').textContent = f.title || '';
+    var root = mount('flow'); root.innerHTML = '';
+    root.appendChild(editable(el('h2', 'fb-flow-h'), base + '.title'));
+    root.appendChild(editable(el('p', 'fb-flow-sub'), base + '.summary'));
+    f.groups.forEach(function (g, gi) {
+      var gb = base + '.groups.' + gi;
+      var sec = el('section', 'fb-group');
+      sec.appendChild(editable(el('h3', 'fb-group-h'), gb + '.title'));
+      sec.appendChild(editable(el('p', 'fb-group-sub'), gb + '.summary'));
+      var row = el('div', 'fb-row');
+      g.screens.forEach(function (s, si) {
+        var sp = gb + '.screens.' + si;
+        var card = el('article', 'fb-scard'); card.setAttribute('data-id', s.id);
+        var lab = el('div', 'fb-scard-label'); var b = el('b', null, s.id); lab.append(b, document.createTextNode(' · '));
+        lab.appendChild(editable(el('span'), sp + '.label'));
+        var phw = el('div', 'fb-scard-phone'); var ph = makePhone(); phw.appendChild(ph); fillPhone(ph, s.id, true);
+        var bh = el('div', 'fb-behavior'); bh.appendChild(el('div', 'fb-behavior-h', 'Hành vi'));
+        bh.appendChild(editable(el('div', 'fb-behavior-body'), sp + '.behavior'));
+        card.append(lab, phw, bh);
+        card.onclick = function (e) { if (document.body.classList.contains('fb-editing') && e.target.closest('[data-edit]')) return; go(s.id); };
+        row.appendChild(card);
+        if (s.next && s.next.action) {
+          var nextInRow = g.screens[si + 1];
+          var conn = el('div', 'fb-conn' + (nextInRow ? '' : ' is-end'));
+          var cl = editable(el('div', 'fb-conn-label'), sp + '.next.action');
+          if (s.next.to && (!nextInRow || nextInRow.id !== s.next.to)) cl.title = '→ ' + s.next.to;
+          conn.append(cl, el('div', 'fb-conn-line'));
+          if (!nextInRow) { conn.style.width = '96px'; var to = el('div', 'fb-conn-label', '→ ' + s.next.to + ' · ' + labelOf(s.next.to)); to.style.marginTop = '6px'; conn.appendChild(to); }
+          row.appendChild(conn);
+        }
+      });
+      sec.appendChild(row); root.appendChild(sec);
+    });
+    applyEditMode(); markActive(false);
+  }
+  function firstOfFlow(i) { var f = FLOW.flows[i]; return f.groups[0].screens[0].id; }
+
+  // ---- chỉnh sửa ----
+  function applyEditMode() {
+    var on = document.body.classList.contains('fb-editing');
+    document.querySelectorAll('[data-edit]').forEach(function (n) { if (on) n.setAttribute('contenteditable', 'plaintext-only'); else n.removeAttribute('contenteditable'); });
+  }
+  document.addEventListener('focusout', function (e) {
+    var n = e.target.closest && e.target.closest('[data-edit]'); if (!n || !document.body.classList.contains('fb-editing')) return;
+    var p = n.getAttribute('data-edit'), v = n.innerText.replace(/\n{3,}/g, '\n\n').trim();
+    if (getP(FLOW, p) === v) return;
+    setP(FLOW, p, v); edits[p] = v; lsSet(KEY, edits);
+    if (/\.label$|^project\.title$/.test(p)) { renderStates(); document.querySelectorAll('[data-bind]').forEach(function (b) { b.textContent = getP(FLOW, b.getAttribute('data-bind')) || ''; }); }
+    if (/^flows\.\d+\.title$/.test(p)) mount('flow-title').textContent = v;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('fb-editing')) { document.activeElement && document.activeElement.blur(); toggleEdit(false); }
+  });
+  function toggleEdit(force) {
+    var on = force == null ? !document.body.classList.contains('fb-editing') : force;
+    document.body.classList.toggle('fb-editing', on); $('#fb-edit').classList.toggle('is-on', on); applyEditMode();
+  }
+  $('#fb-edit').onclick = function () { toggleEdit(); };
+  $('#fb-edit-done').onclick = function () { toggleEdit(false); };
+  $('#fb-clear-edits').onclick = function () {
+    if (!confirm('Xoá mọi chỉnh sửa chưa tải về, quay lại nội dung gốc?')) return;
+    lsDel(KEY); edits = {}; FLOW = JSON.parse(JSON.stringify(ORIGINAL)); P = FLOW.project; renderLeft(); renderFlow();
+  };
+  function jsonText() { return JSON.stringify(FLOW, null, 2).replace(/<\//g, '<\\/'); }
+  $('#fb-copy-json').onclick = function () {
+    var txt = 'Cập nhật flow-data của board "' + (P.title || '') + '":\n```json\n' + JSON.stringify(FLOW, null, 2) + '\n```';
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Đã copy JSON'); }, function () { prompt('Copy nội dung này:', txt); });
+  };
+
+  // ---- tải về ----
+  function save(name, text, type) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  $('#fb-download').onclick = function () {
+    var clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[data-mount]').forEach(function (m) { m.innerHTML = ''; });
+    clone.querySelector('body').classList.remove('fb-editing', 'fb-flow-expanded', 'fb-hide-behavior');
+    clone.querySelectorAll('[contenteditable]').forEach(function (n) { n.removeAttribute('contenteditable'); });
+    clone.querySelector('#flow-data').textContent = '\n' + jsonText() + '\n';
+    save((P.slug || 'flow-board') + '.html', '<!doctype html>\n' + clone.outerHTML, 'text/html');
+  };
+  $('#fb-export').onclick = function () {
+    var md = ['# ' + (P.title || ''), '', P.summary || '', ''];
+    FLOW.flows.forEach(function (f) {
+      md.push('## ' + f.title, '', f.summary || '', '');
+      f.groups.forEach(function (g) {
+        md.push('### ' + g.title, '', g.summary || '', '', '| # | Màn | Hành vi | Hành động → Màn tiếp |', '|---|---|---|---|');
+        g.screens.forEach(function (s) {
+          var nx = s.next ? (s.next.action || '') + (s.next.to ? ' → ' + s.next.to : '') : '';
+          md.push('| ' + s.id + ' | ' + (s.label || '') + ' | ' + (s.behavior || '').replace(/\n/g, '<br>').replace(/\|/g, '\\|') + ' | ' + nx + ' |');
+        });
+        md.push('');
+      });
+    });
+    save((P.slug || 'flow') + '-mo-ta.md', md.join('\n'), 'text/markdown');
+  };
+
+  // ---- tweak ----
+  var pop = $('#fb-pop');
+  $('#fb-tweak').onclick = function (e) { e.stopPropagation(); pop.classList.toggle('is-open'); };
+  document.addEventListener('click', function (e) { if (!pop.contains(e.target)) pop.classList.remove('is-open'); });
+  function applyPrefs() {
+    document.documentElement.style.setProperty('--pv', prefs.pv);
+    document.querySelectorAll('#fb-pv button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-pv') === prefs.pv); });
+    $('#fb-show-behavior').checked = prefs.behavior; document.body.classList.toggle('fb-hide-behavior', !prefs.behavior);
+  }
+  document.querySelectorAll('#fb-pv button').forEach(function (b) { b.onclick = function () { prefs.pv = b.getAttribute('data-pv'); lsSet(KEY + ':prefs', prefs); applyPrefs(); }; });
+  $('#fb-show-behavior').onchange = function () { prefs.behavior = this.checked; lsSet(KEY + ':prefs', prefs); applyPrefs(); };
+  $('#fb-expand').onclick = function () { document.body.classList.toggle('fb-flow-expanded'); this.classList.toggle('is-on'); };
+
+  // ---- sân khấu bên trái ----
+  var stage = mount('stage'), scaler = el('div', 'fb-scaler');
+  live = makePhone(); scaler.appendChild(live); stage.appendChild(scaler);
+  function fit() {
+    var s = Math.min(1, (stage.clientHeight - 24) / 806, (stage.clientWidth - 24) / 393); if (!(s > 0)) s = 1;
+    live.style.transform = 'scale(' + s + ')'; scaler.style.width = 393 * s + 'px'; scaler.style.height = 806 * s + 'px';
+  }
+  (window.ResizeObserver ? new ResizeObserver(fit).observe(stage) : window.addEventListener('resize', fit));
+  live.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go],[data-back],[data-toast],[data-toggle]');
+    if (!t || !live.contains(t) || t.disabled || t.getAttribute('aria-disabled') === 'true') return;
+    if (t.hasAttribute('data-toggle')) t.classList.toggle(t.getAttribute('data-toggle'));
+    var msg = t.getAttribute('data-toast'), ms = +t.getAttribute('data-toast-ms') || 3000;
+    if (t.hasAttribute('data-back')) back(); else if (t.getAttribute('data-go')) go(t.getAttribute('data-go'));
+    if (msg) toast(msg, ms);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !e.target.closest('input,textarea,[contenteditable]') && hist.length) { e.preventDefault(); back(); } });
+
+  // ---- khởi động ----
+  applyPrefs(); renderLeft(); renderFlow(); fit();
+  var start = decodeURIComponent((location.hash || '').slice(1));
+  go(TPL[start] ? start : firstId(), { push: false });
+  window.FLOWBOARD = { go: go, back: back, toast: toast, sim: SIM, data: FLOW };
+})();
+</script>
+</body>
+</html>
