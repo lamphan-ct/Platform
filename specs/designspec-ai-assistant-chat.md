@@ -11,6 +11,7 @@
 
 **Thay đổi so với bản 2026-12-07**
 - Banner có lại **badge "Mới"** đúng PRD MOS-01, đặt **cuối tiêu đề** (App + Desktop). Style DS `Badge` size md, màu error, **viền trắng 2px**. Badge "Mới" ở left bar Desktop cũng chuyển về style DS. Đóng Open Item #10.
+- **Tap tin AI (App):** giờ gửi hiện **bên phải nhãn "AI trả lời", cùng dòng** (`AI trả lời | 23:05`), trượt ngang ra. Trước đây giờ hiện ở dòng riêng bên dưới. Tin thường giữ nguyên: giờ hiện bên dưới.
 
 **Thay đổi bản 2026-12-07 (so với 2026-12-04)**
 - Thêm **Desktop Web**: mục "Trợ lý AI" ở left bar, banner trong danh sách hội thoại, trang Trợ lý AI, chip công tắc trong khung soạn tin (Screen D, Screen E).
@@ -130,7 +131,8 @@ HIDE: Tự ẩn sau 3s (không hiện lại) HOẶC bật lại AI (ẩn ngay)
 | Tap vùng tối ngoài sheet / kéo thanh nắm xuống | Đóng sheet (trượt xuống .3s) |
 | Tap chip công tắc (khi bật) | Tạm dừng AI cho **hội thoại này**: chip → "AI tạm dừng" (xám), tag header ẩn, tag Chat list ẩn, sau 2s hiện tooltip |
 | Tap chip công tắc (khi tạm dừng) | Bật lại AI cho hội thoại này: chip → "AI đang trả lời", tooltip ẩn ngay, tag header hiện lại |
-| Tap tin nhắn (bubble) | Hiện/ẩn dòng giờ (transition .3s) |
+| Tap tin nhắn (bubble), tin thường | Hiện/ẩn dòng giờ bên dưới bubble (transition .3s) |
+| Tap tin nhắn (bubble), tin AI chưa có trạng thái (App) | Hiện/ẩn giờ gửi **bên phải nhãn "AI trả lời", cùng dòng**, ngăn bằng line dọc 1×8px; không thêm dòng mới (transition .3s) |
 | Tap "Tìm Zalo" (Phone bubble) | Mở thẳng `zalo.me/{SĐT}`, không sheet trung gian |
 | Tap "Gọi" (Phone bubble) | Gọi SĐT |
 
@@ -387,7 +389,9 @@ children:
     text: "AI trả lời"
     typography: body-caption (12/400/18)
     color: text-tertiary (#8c8c8c)
-    # Tin AI chưa có giờ/trạng thái: chỉ hiện nhãn. Có meta: "AI trả lời | giờ | trạng thái", ngăn bằng line dọc 1×8px border-regular (#dddddd), gap: spacing-4
+    # Tin AI chưa có giờ/trạng thái: chỉ hiện nhãn. Tap bubble (App) → giờ trượt ra bên phải nhãn, cùng dòng: "AI trả lời | giờ" (không xuống dòng). Tap lại → thu lại
+    # source: .revh > .revh-in (inline-grid, grid-template-columns 0fr → 1fr; padding-left spacing-4, gap spacing-4, white-space nowrap)
+    # Có meta: "AI trả lời | giờ | trạng thái", ngăn bằng line dọc 1×8px border-regular (#dddddd), gap: spacing-4
 
   # 3. Phone bubble (partial insert-after: message-text)
   - id: phone-bubble
@@ -741,7 +745,7 @@ children:
 | Preview tin nhắn trong Chat list (kể cả hàng Trợ lý AI) | **1 dòng, cắt `...`** (designer chốt) |
 | Hàng chip khung soạn tin | Cuộn ngang; chip công tắc AI luôn ở cuối |
 | Nhãn chip công tắc | Tắt: "AI tạm dừng" · Bật: "AI đang trả lời" |
-| Nhãn "AI trả lời" | Tin AI chưa có giờ/trạng thái: chỉ hiện nhãn; có meta thì gộp vào dòng meta |
+| Nhãn "AI trả lời" | Tin AI chưa có giờ/trạng thái: chỉ hiện nhãn; tap thì giờ nối bên phải nhãn cùng dòng (`AI trả lời \| giờ`); có meta thì gộp vào dòng meta. Dòng nhãn + giờ không xuống dòng |
 | Tên người trong header chatroom | 1 dòng, ellipsis (host) — **max-content khi có chip AI: NOT DESIGNED** |
 
 ---
@@ -815,7 +819,8 @@ Không có element `data-ds-speculative="true"`.
 | Hàng Trợ lý AI | Nền vừa hiện | background-color | xanh nhạt → trắng | 600ms | ease | sau 2s | |
 | Bottom sheet | Mở | transform | translateY(100%) → 0 | 400ms | easing-out | 0 | overlay fade 250ms |
 | Bottom sheet | Đóng | transform | 0 → translateY(100%) | 300ms | cubic-bezier(.4,0,1,1) | 0 | overlay 300ms |
-| Tin nhắn (dòng giờ) | Tap | grid-template-rows, opacity | 0fr → 1fr | 300ms | cubic-bezier(.2,0,0,1) | 0 | |
+| Tin nhắn thường (dòng giờ bên dưới) | Tap | grid-template-rows, opacity | 0fr → 1fr | 300ms | cubic-bezier(.2,0,0,1) | 0 | |
+| Tin AI (giờ bên phải nhãn, App) | Tap | grid-template-columns, opacity | 0fr → 1fr | 300ms (opacity 220ms ease) | cubic-bezier(.2,0,0,1) | 0 | trượt ngang, không đổi chiều cao dòng |
 | Logo AI — bàn tay vẫy | Luôn (khi hiện) | rotate | 0 → −18° → 12° → −16° → 10° → −6° → 0 | 3200ms | ease-in-out | 400ms | pivot 83.3% / 72.4%; lặp vô hạn |
 | Logo AI — mắt chớp | Luôn | opacity | chớp 2 lần mỗi chu kỳ | 4200ms | linear | 1100ms | lặp vô hạn |
 | Spinner | Loading | rotate | 0 → 360° | 1000ms | linear | 0 | |
@@ -840,7 +845,7 @@ Không có element `data-ds-speculative="true"`.
 ### Khi hệ điều hành bật giảm chuyển động
 ```
 - autoplay: tay vẫy, mắt chớp, vệt sáng chip: không chạy
-- transition: tắt toàn bộ (sheet, card, snackbar, tag, dòng giờ)
+- transition: tắt toàn bộ (sheet, card, snackbar, tag, dòng giờ, giờ cạnh nhãn AI)
 - tooltip: hiện tĩnh (opacity 1), vẫn tự ẩn sau 3s
 - trạng thái ban đầu: logo hiện tĩnh
 ```
@@ -883,6 +888,7 @@ verify-checklist:
   edge-cases:
     - "Bật AI lỗi (App + Desktop) → nút về 'Bật Trợ lý AI', banner giữ nguyên, chỉ hiện snackbar 'Chưa bật được Trợ lý AI, thử lại nhé', ẩn sau 4s"
     - "Desktop: badge 'Mới' ở left bar mất khi bật thành công, không mất khi chỉ xem trang"
+    - "App: tap tin AI → giờ hiện bên phải 'AI trả lời' cùng dòng, không thêm dòng; tap lại → ẩn; tin thường vẫn hiện giờ bên dưới"
     - "Banner (App + Desktop): badge 'Mới' cuối tiêu đề, cao 20px, viền trắng 2px; còn khi 'Đang bật…' và khi lỗi; mất khi bật thành công"
     - "Bật/tắt AI không có dòng hệ thống trong hội thoại"
     - "Tắt AI ở hội thoại A không ảnh hưởng hội thoại B"
