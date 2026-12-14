@@ -17,7 +17,7 @@
 
 **Thay đổi so với bản 2026-12-10**
 - Nhãn "Cần bạn trả lời" ở Chat list đổi sang **icon Warning dạng fill** 12px (trước là tam giác outline vẽ tay). Đóng `[ICON: confirm]`.
-- Canvas tách **2 bộ board**: bộ "ẩn tóm tắt (phase 1)" (spec này build theo bộ này) và bộ "có tóm tắt" (phase sau). Thêm section **Bản có tóm tắt (phase sau)**: tóm tắt tối đa 3 dòng + "… Xem thêm", chạm để mở rộng/thu gọn có animation.
+- Canvas tách **2 bộ board**: bộ "ẩn tóm tắt (phase 1)" (spec này build theo bộ này) và bộ "có tóm tắt" (phase sau). Thêm section **Bản có tóm tắt (phase sau)** theo Figma `10627:5279` / `10662:6294`: khối tóm tắt nền trắng, **mặc định thu gọn** (tiêu đề + chevron), chạm để mở hiện hết / chạm lần nữa để thu gọn, có animation. Không giới hạn dòng, không "Xem thêm".
 - Board ẩn tóm tắt: `Handoff-*.dc.html`, `Flow-Handoff.dc.html`. Board có tóm tắt: `Handoff-*-Sum.dc.html`, `Flow-Handoff-Sum.dc.html`.
 
 **Quyết định đã chốt trong thread (10/12)**
@@ -317,67 +317,73 @@ push:
 ---
 
 ## Bản có tóm tắt (phase sau — chưa build ở phase 1)
-> Board: `Handoff-Card-Sum`, `Handoff-Web-Sum`, `Handoff-Mobile-Sum`, `Flow-Handoff-Sum`. Build khi Moshee trả trường tóm tắt; summary rỗng thì ẩn cả khối (giống phase 1).
+> Board: `Handoff-Card-Sum`, `Handoff-Web-Sum`, `Handoff-Mobile-Sum`, `Flow-Handoff-Sum`. Figma: Platform Handoff 2026 · `10627:5279` (thu gọn), `10662:6294` (mở rộng). Build khi Moshee trả trường tóm tắt; tóm tắt rỗng thì ẩn cả khối (giống phase 1).
+
+**Thẻ ở bản này đổi theo Figma** (khác bản phase 1 ở trên)
+| Thuộc tính | Phase 1 | Bản có tóm tắt |
+|---|---|---|
+| Gap giữa các phần của thẻ | spacing-8 (title↔content 2px) | **6px** đều: hàng title → content → khối tóm tắt → caption |
+| Gap icon ↔ title | spacing-4 | **spacing-8** |
+| Title | label-section 14/700/20 | **tagline-caption 14/500/20** |
 
 ```yaml
 - id: handoff-summary
-  insert-after: handoff-content          # nằm giữa content và caption, cùng gap spacing-8 của thẻ
+  insert-after: handoff-content
   role: button
-  aria-expanded: false | true
+  aria-expanded: false (mặc định) | true
   type: column
-  gap: 2px                               # raw
-  padding: spacing-8
-  background: background-app (#f7f7f7)
-  radius: radius-card (12px)
+  padding: { y: 6px, x: spacing-8 }      # 6px raw theo Figma
+  background: background-primary (#ffffff)
+  radius: 8px                            # raw theo Figma
   width: fill
   # source: [data-ds="Handoff summary"] (board *-Sum)
   children:
-    - text: "Tóm tắt cuộc trò chuyện"    # JOB: "Tóm tắt ứng viên"
-      typography: label-caption (12/700/18)
-      color: text-secondary (#595959)
-    - id: handoff-summary-text
+    - id: summary-header
+      type: row
+      justify: space-between
+      align: center
+      children:
+        - text: "Tóm tắt cuộc trò chuyện"    # JOB: "Tóm tắt ứng viên"
+          typography: label-caption (12/700/18)
+          color: text-secondary (#595959)
+        - icon: Chevrondown-fill 20×20, icon-secondary (#595959)   # mở rộng: xoay 180° (= Chevronup-fill)
+    - id: handoff-summary-text            # chỉ hiện khi mở rộng
       text: "{tóm tắt}"
       typography: body-section (14/400/20)
       color: text-secondary (#595959)
-      collapsed: tối đa 3 dòng (max-height 60px), overflow hidden
-      expanded: cao theo nội dung
+      margin-top: 2px                    # gap header ↔ nội dung khi mở
+      max-lines: none                    # hiện hết, không cắt, không "Xem thêm"
       # source: [data-ds="Handoff summary text"]
-    - id: see-more                       # chỉ hiện khi nội dung > 3 dòng và đang thu gọn
-      text: "… Xem thêm"
-      position: góc phải dưới dòng 3, đè lên cuối dòng
-      "…": text-secondary (#595959), body-section 14/400/20
-      "Xem thêm": text-secondary (#595959), 14/700/20, gạch chân
-      background: dải mờ 24px từ trong suốt → background-app (#f7f7f7) để che chữ bị cắt
-      # source: [data-ds="Xem thêm"]
 ```
 
 **Tương tác**
 | Trigger | Hành vi |
 |---|---|
-| Chạm bất kỳ đâu trên khối tóm tắt (đang thu gọn) | Mở rộng hiện đủ nội dung; "… Xem thêm" mờ đi |
-| Chạm lần nữa (đang mở) | Thu gọn về 3 dòng; "… Xem thêm" hiện lại |
-| Nội dung ≤ 3 dòng | Không có "… Xem thêm", chạm không làm gì |
+| Mặc định | **Thu gọn**: chỉ hàng "Tóm tắt cuộc trò chuyện" + chevron xuống |
+| Chạm bất kỳ đâu trên khối (đang thu gọn) | Mở rộng, hiện hết nội dung; chevron xoay lên |
+| Chạm lần nữa (đang mở) | Thu gọn; chevron xoay xuống |
 
-Mỗi thẻ mở/đóng độc lập. Trạng thái mở không lưu: mở lại cuộc trò chuyện thì thẻ về thu gọn.
+Mỗi thẻ mở/đóng độc lập. Trạng thái không lưu: mở lại cuộc trò chuyện thì mọi thẻ về thu gọn.
 
 **Animation**
 | Element | Trigger | Property | Từ → Đến | Duration | Easing | Delay |
 |---|---|---|---|---|---|---|
-| handoff-summary-text | mở rộng | height | 60px → chiều cao nội dung | 360ms | easing-expand | 0 |
-| handoff-summary-text | thu gọn | height | chiều cao nội dung → 60px | 320ms | easing-expand | 0 |
-| see-more | mở rộng / thu gọn | opacity | 1 → 0 / 0 → 1 | 200ms | ease | 0 |
+| handoff-summary-text (khung chứa) | mở / thu | height | 0 ↔ chiều cao nội dung | 300ms | easing-expand | 0 |
+| handoff-summary-text | mở | opacity | 0 → 1 | 200ms | ease | 60ms |
+| handoff-summary-text | thu | opacity | 1 → 0 | 200ms | ease | 0 |
+| chevron | mở / thu | rotate | 0° ↔ 180° | 300ms | easing-expand | 0 |
 
 | Tên | Web | iOS | Android View | Compose |
 |---|---|---|---|---|
 | easing-expand | `cubic-bezier(.2,.8,.2,1)` | `CAMediaTimingFunction(controlPoints: 0.2, 0.8, 0.2, 1)` | `PathInterpolator(0.2f, 0.8f, 0.2f, 1f)` | `CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)` |
 
-- Prototype dùng `max-height: 140px` khi mở (đủ ~7 dòng). Dev animate theo **chiều cao nội dung thật**, không cố định 140px.
+- Web prototype dùng `grid-template-rows: 0fr → 1fr` để animate tới đúng chiều cao nội dung.
 - Giảm chuyển động (OS): đổi trạng thái ngay, không animation.
 
 **Cần chốt trước khi build bản này**
 | # | Câu hỏi | Owner |
 |---|---|---|
-| S1 | PRD MOS-04 ghi thẻ "No buttons, no expand or collapse". Bản có tóm tắt có mở rộng/thu gọn → cần PM cập nhật PRD. | PM (Nhung) |
+| S1 | PRD MOS-04 ghi thẻ "No buttons, no expand or collapse". Bản có tóm tắt có thu gọn/mở rộng → cần PM cập nhật PRD. | PM (Nhung) |
 | S2 | Moshee trả tóm tắt ở trường nào, giới hạn bao nhiêu ký tự (PRD hiện chỉ có `title` ≤ 64, `summary` ≤ 200 và `summary` đang dùng cho content). | PM + BE |
 | S3 | Event khi mở rộng tóm tắt (vd `chat_details_ai_handoff_summary_expand`)? | PM + Data |
 
