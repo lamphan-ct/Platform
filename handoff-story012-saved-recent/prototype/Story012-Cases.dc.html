@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tổng quan · Xem gần đây / Đã lưu · các case</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/clad/tokens/fonts.css">
+<link rel="stylesheet" href="ds/clad/tokens/colors.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 2726px; height: 2236px; background: #FFFFFF; font-family: var(--ct-font-body); color: #222222;">
+<div style="position: absolute; left: 64px; top: 56px; font-size: 32px; line-height: 40px; font-weight: 700;">Tài khoản · Block Xem gần đây / Đã lưu · các case</div>
+<div style="position: absolute; left: 64px; top: 104px; font-size: 14px; line-height: 20px; color: #595959;">Mỗi section là một edge case, chụp cả 2 tab. Mỗi màn là bản chính “Tài khoản · Chợ Tốt · token DS” ở một state; sửa màn nguồn thì các màn ở đây đổi theo.</div>
+<section style="position:absolute;left:64px;top:168px;width:850px;box-sizing:border-box;padding:20px;border-radius:16px;background:#F7F7F7;border:1px solid #E8E8E8;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;flex-direction:column;gap:4px;min-height:72px;"><span style="font-size:20px;line-height:28px;font-weight:700;"><span style="color:#8C8C8C;">01</span> · Bình thường</span><span style="font-size:14px;line-height:20px;color:#595959;">Tab mặc định Đã lưu, tin mới lưu đứng đầu. Lưu/bỏ lưu không làm tin nhảy tab ngay. Mỗi tab có nút “Xem tất cả tin Đã lưu / Đã xem”.</span></div><div style="display:flex;gap:24px;"><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Tab Đã lưu</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Bình thường" tab="Đã lưu" hint-size="393px,830px"></dc-import></div></div><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Tab Xem gần đây</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Bình thường" tab="Xem gần đây" hint-size="393px,830px"></dc-import></div></div></div></section>
+<section style="position:absolute;left:938px;top:168px;width:850px;box-sizing:border-box;padding:20px;border-radius:16px;background:#F7F7F7;border:1px solid #E8E8E8;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;flex-direction:column;gap:4px;min-height:72px;"><span style="font-size:20px;line-height:28px;font-weight:700;"><span style="color:#8C8C8C;">02</span> · Đang tải</span><span style="font-size:14px;line-height:20px;color:#595959;">Skeleton 3 card, chưa hiện số N. Vẫn giữ 2 tab và nút “Xem tất cả”.</span></div><div style="display:flex;gap:24px;"><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Tab Đã lưu</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Đang tải" tab="Đã lưu" hint-size="393px,830px"></dc-import></div></div><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Tab Xem gần đây</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Đang tải" tab="Xem gần đây" hint-size="393px,830px"></dc-import></div></div></div></section>
+<section style="position:absolute;left:1812px;top:168px;width:850px;box-sizing:border-box;padding:20px;border-radius:16px;background:#F7F7F7;border:1px solid #E8E8E8;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;flex-direction:column;gap:4px;min-height:72px;"><span style="font-size:20px;line-height:28px;font-weight:700;"><span style="color:#8C8C8C;">03</span> · Tải lỗi</span><span style="font-size:14px;line-height:20px;color:#595959;">Giữ 2 tab, ẩn nút “Xem tất cả”. Chỉ hiện chữ “Không tải được tin” + nút “Thử lại”, không icon (bấm → skeleton → tải lại).</span></div><div style="display:flex;gap:24px;"><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Tab Đã lưu</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Tải lỗi" tab="Đã lưu" hint-size="393px,830px"></dc-import></div></div><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Tab Xem gần đây</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Tải lỗi" tab="Xem gần đây" hint-size="393px,830px"></dc-import></div></div></div></section>
+<section style="position:absolute;left:64px;top:1186px;width:850px;box-sizing:border-box;padding:20px;border-radius:16px;background:#F7F7F7;border:1px solid #E8E8E8;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;flex-direction:column;gap:4px;min-height:72px;"><span style="font-size:20px;line-height:28px;font-weight:700;"><span style="color:#8C8C8C;">04</span> · Empty state</span><span style="font-size:14px;line-height:20px;color:#595959;">Đã lưu: “Bạn chưa lưu Tin đăng nào!”. Xem gần đây: “Bạn chưa xem tin nào”. Cùng kiểu ô trống, ẩn nút “Xem tất cả”.</span></div><div style="display:flex;gap:24px;"><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Tab Đã lưu</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Trống" tab="Đã lưu" hint-size="393px,830px"></dc-import></div></div><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Tab Xem gần đây</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Trống" tab="Xem gần đây" hint-size="393px,830px"></dc-import></div></div></div></section>
+<section style="position:absolute;left:938px;top:1186px;width:433px;box-sizing:border-box;padding:20px;border-radius:16px;background:#F7F7F7;border:1px solid #E8E8E8;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;flex-direction:column;gap:4px;min-height:72px;"><span style="font-size:20px;line-height:28px;font-weight:700;"><span style="color:#8C8C8C;">05</span> · Đã đăng xuất</span><span style="font-size:14px;line-height:20px;color:#595959;">Không có tab: ẩn cả block. Thẻ “Mua thì hời, bán thì lời.” + Tạo tài khoản / Đăng nhập. Bỏ 3 dòng trong Tiện ích và dòng Đăng xuất.</span></div><div style="display:flex;gap:24px;"><div style="display:flex;flex-direction:column;gap:8px;width:393px;"><span style="font-size:14px;line-height:20px;font-weight:700;color:#595959;">Áp dụng cho cả 2 tab</span><div style="width:393px;height:830px;"><dc-import name="AccountDS" state="Đã đăng xuất" tab="Đã lưu" hint-size="393px,830px"></dc-import></div></div></div></section>
+<div style="position:absolute;left:1395px;top:1186px;width:1267px;display:flex;flex-direction:column;gap:24px;">
+<div style="padding: 20px 24px; border-radius: 12px; background: #EAF1FD; border: 1px solid #BCD2F7; font-size: 14px; line-height: 22px;"><b style="font-size: 16px; line-height: 24px;">Hành vi đã chốt với dev</b><ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px;">
+<li><b>Đang tải:</b> hiện skeleton, chưa hiện số N.</li>
+<li><b>Tải lỗi:</b> vẫn giữ 2 tab, ẩn “Xem tất cả”, hiện “Không tải được tin” + nút “Thử lại” (không icon).</li>
+<li><b>Trống:</b> “Bạn chưa lưu Tin đăng nào!” / “Bạn chưa xem tin nào”, cùng kiểu, ẩn nút “Xem tất cả”.</li>
+<li><b>Log out:</b> ẩn block, và bỏ luôn 3 dòng Đã lưu, Tìm kiếm đã lưu, Xem gần đây trong “Tiện ích”.</li>
+<li><b>Link “Xem tất cả tin Đã lưu / Đã xem ›”:</b> chỉ hiện khi tab có từ 3 tin trở lên. Dưới 3 tin, trống hoặc tải lỗi thì ẩn.</li>
+<li><b>Bấm Back từ tin hoặc Save hub về:</b> giữ nguyên tab đang xem.</li>
+</ul></div>
+<div style="padding: 20px 24px; border-radius: 12px; background: #ECF9F1; border: 1px solid #A6DCBC; font-size: 14px; line-height: 22px;"><b style="font-size: 16px; line-height: 24px;">Lưu / bỏ lưu trên card</b><ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px;">
+<li>Bấm tim: lưu (tim đỏ, nảy + vòng sáng) hoặc bỏ lưu (tim co nhẹ, về viền đen).</li>
+<li>Tin không di chuyển sang tab khác ngay khi bấm. Danh sách Đã lưu chỉ cập nhật khi chuyển tab; tin mới lưu đứng đầu.</li>
+<li>Bỏ lưu ở tab Đã lưu: tin vẫn ở chỗ cũ với tim rỗng, bấm lại để lưu lại.</li>
+<li>Số “Đã lưu (N)” cập nhật ngay khi bấm.</li>
+<li>Prototype bấm thử được: màn bản chính bên trái trang này, đổi case ở Tweaks › state / tab.</li>
+</ul></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2726,"height":2236}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
