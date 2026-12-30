@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ghi chú · Badge tin đã lưu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/clad/tokens/fonts.css">
+</head>
+<body>
+
+<x-dc>
+<helmet>
+<style>
+/* ds-tokens:start */
+/* DS tokens: Chợ Tốt (GDS), Figma export 2026-10-14. Inserted by scripts/ds_tokens.py inline; do not edit. */
+:root {
+  --logo-primary: #ffba00;
+  --logo-secondary: #ffba00;
+  --logo-on-black: #ffffff;
+  --border-divider: #f4f4f4;
+  --border-thin: #e8e8e8;
+  --border-overlay: #ffffff80;
+  --border-regular: #dddddd;
+  --border-bold: #8c8c8c;
+  --border-active: #ffd400;
+  --border-blank: #ffffff;
+  --border-brand: #ffd400;
+  --border-info: #306bd9;
+  --border-success: #12a154;
+  --border-error: #f0325e;
+  --border-warning: #fb7328;
+  --border-disabled: #c0c0c0;
+  --border-black: #222222;
+  --background-brand-light: #fff8d6;
+  --background-chotot-light: #fff8d6;
+  --background-primary: #ffffff;
+  --background-app: #f7f7f7;
+  --background-secondary: #f4f4f4;
+  --background-tertiary: #e8e8e8;
+  --background-disable: #c0c0c0;
+  --background-error-light: #feebef;
+  --background-info-light: #f2f6fc;
+  --background-success-light: #ecf9f1;
+  --background-warning-light: #fff4ec;
+  --background-brand: #ffd400;
+  --background-appwrapper: #ffd400;
+  --background-chotot: #ffd400;
+  --background-info: #306bd9;
+  --background-error: #f0325e;
+  --background-success: #12a154;
+  --background-warning: #fb7328;
+  --background-inverted: #222222;
+  --background-overlay: #22222280;
+  --background-overlay-inverted: #ffffff1a;
+  --text-brand: #cc8f00;
+  --text-on-background: #222222;
+  --text-primary: #222222;
+  --text-secondary: #595959;
+  --text-tertiary: #8c8c8c;
+  --text-link: #306bd9;
+  --text-error: #f0325e;
+  --text-success: #12a154;
+  --text-info: #306bd9;
+  --text-warning: #fb7328;
+  --text-chotot: #ffd400;
+  --text-disabled: #c0c0c0;
+  --text-blank: #ffffff;
+  --text-overlay: #ffffffbf;
+  --text-overlay-secondary: #ffffff80;
+  --icon-brand: #ffba00;
+  --icon-chotot: #ffba00;
+  --icon-chotot-bold: #cc8f00;
+  --icon-on-background: #222222;
+  --icon-primary: #222222;
+  --icon-secondary: #595959;
+  --icon-tertiary: #8c8c8c;
+  --icon-blank: #ffffff;
+  --icon-info: #306bd9;
+  --icon-success: #12a154;
+  --icon-error: #f0325e;
+  --icon-warning: #fb7328;
+  --icon-disabled: #c0c0c0;
+  --interaction-chotot-hover: #ffe884;
+  --interaction-chotot-pressed: #ffc800;
+  --interaction-brand-hover: #ffe884;
+  --interaction-brand-pressed: #ffba00;
+  --interaction-error-hover: #f35b7e;
+  --interaction-error-pressed: #cb294e;
+  --interaction-info-hover: #548af0;
+  --interaction-info-pressed: #1952ba;
+  --interaction-success-hover: #26c06e;
+  --interaction-success-pressed: #108446;
+  --interaction-warning-hover: #ffa97b;
+  --interaction-warning-pressed: #e16725;
+  --interaction-neutral-hover: #595959;
+  --interaction-neutral-pressed: #404040;
+  --interaction-primary-hover: #f4f4f4;
+  --interaction-brand-light-hover: #fff8d6;
+  --interaction-brand-light-pressed: #ffd400;
+  --interaction-error-light-hover: #fcd6df;
+  --interaction-error-light-pressed: #fbc2cf;
+  --interaction-info-light-hover: #e4ecfb;
+  --interaction-info-light-pressed: #cadbf7;
+  --interaction-success-light-hover: #d9f2e4;
+  --interaction-success-light-pressed: #abe7c5;
+  --interaction-warning-light-hover: #ffe4d5;
+  --interaction-warning-light-pressed: #ffceb4;
+  --interaction-neutral-light-hover: #e8e8e8;
+  --interaction-neutral-light-pressed: #dddddd;
+  --button-primary: #ffd400;
+  --button-info: #306bd9;
+  --button-success: #12a154;
+  --button-error: #f0325e;
+  --button-chotot: #ffd400;
+  --button-blank: #ffffff;
+  --button-disabled: #c0c0c0;
+  --button-appwrapper: #ffd400;
+  --button-neutral: #222222;
+  --button-secondary: #fff8d6;
+  --button-tonal-success: #ecf9f1;
+  --button-tonal-error: #feebef;
+  --button-tonal-info: #f2f6fc;
+  --button-tonal-neutral: #f4f4f4;
+  --skeleton-background: #f4f4f4;
+  --skeleton-item: #e8e8e8;
+  --gap-min-2: 2px;
+  --gap-2x-small-4: 4px;
+  --gap-2x-small-6: 6px;
+  --gap-x-small-8: 8px;
+  --gap-small-12: 12px;
+  --gap-medium-16: 16px;
+  --gap-large-20: 20px;
+  --padding-min-2: 2px;
+  --padding-2x-small-4: 4px;
+  --padding-2x-small-6: 6px;
+  --padding-x-small-8: 8px;
+  --padding-small-12: 12px;
+  --padding-medium-16: 16px;
+  --padding-large-20: 20px;
+  --radius-ad-small: 4px;
+  --radius-ad: 6px;
+  --radius-card-small: 8px;
+  --radius-card: 12px;
+  --radius-decoration: 16px;
+  --radius-modal: 20px;
+  --radius-pill: 999px;
+  --stroke-divider: 1px;
+  --stroke-action: 2px;
+  --stroke-emphasize: 3px;
+}
+.t-display-page { font: 700 32px/40px 'Reddit Sans', sans-serif; }
+.t-display-section { font: 700 24px/32px 'Reddit Sans', sans-serif; }
+.t-display-caption { font: 700 20px/28px 'Reddit Sans', sans-serif; }
+.t-header-page { font: 600 20px/28px 'Reddit Sans', sans-serif; }
+.t-display-annotation { font: 700 18px/26px 'Reddit Sans', sans-serif; }
+.t-display-price { font: 600 18px/26px 'Reddit Sans', sans-serif; }
+.t-label-page { font: 700 16px/24px 'Reddit Sans', sans-serif; }
+.t-header-section { font: 600 16px/24px 'Reddit Sans', sans-serif; }
+.t-tagline-section { font: 500 16px/20px 'Reddit Sans', sans-serif; }
+.t-body-page { font: 400 16px/24px 'Reddit Sans', sans-serif; }
+.t-label-section { font: 700 14px/20px 'Reddit Sans', sans-serif; }
+.t-header-caption { font: 600 14px/20px 'Reddit Sans', sans-serif; }
+.t-tagline-caption { font: 500 14px/20px 'Reddit Sans', sans-serif; }
+.t-body-section { font: 400 14px/20px 'Reddit Sans', sans-serif; }
+.t-label-caption { font: 700 12px/18px 'Reddit Sans', sans-serif; }
+.t-header-annotation { font: 600 12px/18px 'Reddit Sans', sans-serif; }
+.t-tagline-annotation { font: 500 12px/18px 'Reddit Sans', sans-serif; }
+.t-body-caption { font: 400 12px/18px 'Reddit Sans', sans-serif; }
+.t-label-annotation { font: 700 10px/16px 'Reddit Sans', sans-serif; }
+.t-tagline-footext { font: 500 10px/16px 'Reddit Sans', sans-serif; }
+.t-body-annotation { font: 400 10px/16px 'Reddit Sans', sans-serif; }
+/* ds-tokens:end */
+
+body{margin:0}
+*{box-sizing:border-box}
+.doc{width:520px;min-height:830px;padding:32px;background:var(--background-primary);border-radius:var(--radius-modal);font-family:'Reddit Sans',sans-serif;color:var(--text-primary);display:flex;flex-direction:column;gap:var(--gap-large-20)}
+.c-ter{color:var(--text-tertiary)}.c-sec{color:var(--text-secondary)}
+.tag{align-self:flex-start;padding:var(--padding-min-2) var(--padding-x-small-8);border-radius:var(--radius-pill);background:var(--background-brand-light);color:var(--text-brand)}
+.blk{display:flex;flex-direction:column;gap:var(--gap-x-small-8)}
+.states{display:flex;gap:var(--gap-x-small-8);padding:var(--padding-medium-16);border-radius:var(--radius-card);background:var(--background-brand)}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--gap-2x-small-6)}
+.st .c-ter{color:var(--text-primary)}
+.hb{position:relative;width:40px;height:40px;display:grid;place-items:center}
+.ds-icon{width:24px;height:24px;color:var(--icon-primary)}
+.badge{position:absolute;top:2px;right:0;min-width:20px;height:16px;padding:0 var(--padding-2x-small-4);border-radius:var(--radius-pill);background:var(--background-error);color:var(--text-blank);display:grid;place-items:center;box-shadow:0 0 0 2px var(--border-blank)}
+b{font-weight:700}
+ul{margin:0;padding-left:var(--padding-large-20);display:flex;flex-direction:column;gap:var(--gap-2x-small-6)}
+.box{padding:var(--padding-small-12) var(--padding-medium-16);border-radius:var(--radius-card-small);background:var(--background-warning-light)}
+.box.ok{background:var(--background-success-light)}
+.pos{display:flex;align-items:center;gap:var(--gap-large-20);padding:var(--padding-medium-16) var(--padding-large-20);border-radius:var(--radius-card);border:1px solid var(--border-thin)}
+.zoom{width:120px;height:120px;flex:none;display:grid;place-items:center}
+.zoom .hb{transform:scale(2.4);outline:1px dashed var(--border-info);outline-offset:0}
+.pos ul{flex:1}
+.box ul{margin-top:var(--padding-2x-small-6)}
+</style>
+</helmet>
+<div class="doc" data-ds-doc="true">
+<svg id="ds-icon-sprite" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ds-Heart-outline" viewBox="0 0 24 24"><path d="M16.807 3C17.577 2.993 18.341 3.14 19.054 3.431C19.767 3.723 20.414 4.154 20.959 4.699C21.503 5.243 21.934 5.891 22.226 6.603C22.517 7.316 22.664 8.08 22.657 8.85C22.651 9.62 22.49 10.381 22.187 11.089C21.885 11.791 21.447 12.426 20.898 12.959L20.899 12.96L12.705 21.154C12.518 21.342 12.263 21.447 11.998 21.447C11.733 21.447 11.479 21.342 11.291 21.154L3.098 12.96C2.01 11.872 1.4 10.397 1.399 8.859C1.399 7.321 2.01 5.846 3.098 4.759C4.185 3.671 5.66 3.059 7.198 3.059C8.736 3.059 10.211 3.67 11.299 4.758L11.998 5.457L12.698 4.758C13.231 4.21 13.866 3.772 14.568 3.47C15.276 3.167 16.037 3.006 16.807 3ZM3.399 8.859C3.4 9.867 3.799 10.833 4.512 11.546L11.998 19.032L19.497 11.533L19.63 11.398C19.931 11.077 20.174 10.705 20.349 10.3C20.548 9.836 20.653 9.337 20.657 8.833C20.662 8.328 20.565 7.828 20.374 7.361C20.183 6.894 19.901 6.47 19.544 6.113C19.187 5.756 18.763 5.474 18.296 5.283C17.829 5.092 17.329 4.995 16.824 5C16.32 5.004 15.821 5.109 15.357 5.308C14.952 5.483 14.58 5.726 14.259 6.027L14.124 6.16C14.12 6.164 14.116 6.168 14.111 6.173L12.705 7.578C12.315 7.968 11.682 7.968 11.292 7.578L9.885 6.173C9.172 5.46 8.206 5.059 7.198 5.059C6.254 5.059 5.345 5.412 4.648 6.043L4.512 6.173C3.8 6.885 3.399 7.852 3.399 8.859Z" fill="currentColor"></path></symbol>
+</svg>
+<span class="tag t-label-caption" data-ds-typo="label-caption">Ghi chú thay đổi · PRD PLMO-3973</span>
+<div class="blk"><span class="t-display-section" data-ds-typo="display-section">Badge số tin đã lưu trên icon tim</span>
+<span class="t-body-page c-sec" data-ds-typo="body-page" data-ds-color="text-secondary">Áp dụng cho header Trang chủ và header Danh sách Nhà ở (2 màn bên trái).</span></div>
+<div class="blk"><span class="t-header-section" data-ds-typo="header-section">Trạng thái badge</span>
+<div class="states" style="background-color: var(--background-primary);" data-ds-bg="background-primary"><div class="st"><span class="hb"><svg class="ds-icon" aria-hidden="true" data-ds-icon="Heart-outline"><use href="#ds-Heart-outline"/></svg></span><span class="t-body-caption c-ter" data-ds-typo="body-caption" data-ds-color="text-tertiary">0 tin: ẩn</span></div><div class="st"><span class="hb"><svg class="ds-icon" aria-hidden="true" data-ds-icon="Heart-outline"><use href="#ds-Heart-outline"/></svg><span class="badge t-label-annotation" data-ds="Badge number" data-ds-typo="label-annotation" data-ds-color="text-blank" data-ds-bg="background-error">4</span></span><span class="t-body-caption c-ter" data-ds-typo="body-caption" data-ds-color="text-tertiary">1–9</span></div><div class="st"><span class="hb"><svg class="ds-icon" aria-hidden="true" data-ds-icon="Heart-outline"><use href="#ds-Heart-outline"/></svg><span class="badge t-label-annotation" data-ds="Badge number" data-ds-typo="label-annotation" data-ds-color="text-blank" data-ds-bg="background-error">12</span></span><span class="t-body-caption c-ter" data-ds-typo="body-caption" data-ds-color="text-tertiary">10–99</span></div><div class="st"><span class="hb"><svg class="ds-icon" aria-hidden="true" data-ds-icon="Heart-outline"><use href="#ds-Heart-outline"/></svg><span class="badge t-label-annotation" data-ds="Badge number" data-ds-typo="label-annotation" data-ds-color="text-blank" data-ds-bg="background-error">99+</span></span><span class="t-body-caption c-ter" data-ds-typo="body-caption" data-ds-color="text-tertiary">&gt; 99</span></div></div></div>
+<div class="blk"><span class="t-header-section" data-ds-typo="header-section">Vị trí</span>
+<div class="pos" data-ds-gap="gap-large-20"><div class="zoom" aria-hidden="true"><span class="hb"><svg class="ds-icon" aria-hidden="true" data-ds-icon="Heart-outline"><use href="#ds-Heart-outline"/></svg><span class="badge t-label-annotation" data-ds="Badge number" data-ds-typo="label-annotation" data-ds-color="text-blank" data-ds-bg="background-error">4</span></span></div>
+<ul class="t-body-section" data-ds-typo="body-section">
+<li>Góc <b>trên bên phải</b> của Icon Button 40 (khung nét đứt), như đang có trên design.</li>
+<li>Cách mép trên 2px, sát mép phải (top 2, right 0); đè lên góc trên phải của icon tim.</li>
+<li>Neo theo mép phải: số dài hơn (12, 99+) thì badge giãn sang trái.</li>
+<li>Giống vị trí badge chuông thông báo trên header Trang chủ.</li>
+</ul></div></div>
+<div class="blk"><span class="t-header-section" data-ds-typo="header-section">Quy tắc (theo PRD PLMO-3973)</span>
+<ul class="t-body-section" data-ds-typo="body-section">
+<li>N = tổng tin đã lưu, <b>đếm hết, kể cả tin bị ẩn, hết hạn, đã bán</b>. Dùng chung nguồn số với “Đã lưu (N)” ở màn Tài khoản (PLMO-3903).</li>
+<li>N &gt; 99 → “99+”. N = 0 hoặc chưa đăng nhập → không hiện badge.</li>
+<li>Lưu / bỏ lưu → N cập nhật ngay. Badge nảy nhẹ (scale 1 → 1.3 → 1, 360ms, cubic-bezier(.2,1.6,.4,1)); tắt khi bật giảm chuyển động.</li>
+<li>Bấm icon tim → mở “Đã lưu”. Badge vẫn giữ sau khi bấm (không phải badge “chưa đọc”).</li>
+<li>Không tải được N → ẩn badge.</li>
+<li>Style giống badge chuông: nền background-error, chữ text-blank label-annotation 10/16, cao 16, tối thiểu 20, viền trắng 2px.</li>
+<li>Tracking: dùng lại <b>navigation_click_header_saved_icon</b>.</li>
+</ul></div>
+<div class="blk"><span class="t-header-section" data-ds-typo="header-section">Phạm vi</span>
+<ul class="t-body-section" data-ds-typo="body-section">
+<li>iOS, Android, Web (Desktop + MSite).</li>
+<li>Header ở Trang chủ, trang chủ danh mục, Adlisting. Canvas đang có Trang chủ + Adlisting (Nhà ở); chưa vẽ header trang chủ danh mục và bản Web.</li>
+</ul></div>
+<div class="box ok"><span class="t-label-section" data-ds-typo="label-section">Đã chốt · 30/12/2026</span>
+<ul class="t-body-section" data-ds-typo="body-section">
+<li>Đếm <b>tất cả</b> tin đã lưu, kể cả tin bị ẩn, hết hạn, đã bán (đúng như PRD). Task BE PLMO-3991 và comment sizing đang ghi “loại trừ” cần sửa lại cho khớp.</li>
+</ul></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":520,"height":1230}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
